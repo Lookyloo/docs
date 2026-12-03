@@ -204,25 +204,13 @@
 <h2 id="_capture_visualization"><a class="anchor" href="#_capture_visualization"></a>Capture Visualization</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The Lookyloo interface is comprised of the following:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p>Tree of Domains</p>
-</li>
-<li>
-<p>Menu (left and top)</p>
-</li>
-<li>
-<p>Legend</p>
-</li>
-</ul>
+<p>The capture page in <a href="https://github.com/Lookyloo/lookyloo/releases/tag/v1.43.2">Lookyloo v1.43.2</a> has a capture bar across the top and a hostname tree below it. The bar shows the page title, submitted URL, capture time, redirect count, and visibility. Select the thumbnail to open the page screenshot. Use the fold button to leave more room for the tree.</p>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="_images/sample_github.png" alt="GitHub Capture">
+<img src="_images/capture-tree-v1432.png" alt="Lookyloo capture tree with Capture Analysis Actions and Download menus across the top">
 </div>
+<div class="title">Figure 1. The redesigned capture page with the capture bar, hostname tree, and zoom controls</div>
 </div>
 </div>
 </div>
@@ -230,197 +218,79 @@
 <h2 id="_tree_of_domains"><a class="anchor" href="#_tree_of_domains"></a>Tree of Domains</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Lookyloo displays a tree of the domains that call one another.</p>
+<p>A node groups URLs by hostname. Follow the branches to see which hosts the browser reached and which supplied resources such as stylesheets or images. Click a hostname to open its request details. The panel lists the URLs and HTTP status codes and lets you inspect individual requests and their resources.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Drag the tree to move around it.</p>
+</li>
+<li>
+<p>Use <strong>−</strong> and <strong>+</strong> or <strong>Ctrl</strong> plus the mouse wheel to zoom from 25% to 200%. Click the displayed percentage to reset to 100%.</p>
+</li>
+<li>
+<p>Use <strong>Center</strong> to return to the node for the rendered page. If that node is unavailable, Lookyloo centers the first node.</p>
+</li>
+<li>
+<p>Use <strong>Background</strong> to switch between columns, dots, and a plain background.</p>
+</li>
+</ul>
 </div>
 </div>
 </div>
 <div class="sect1">
 <h2 id="_lookyloo_menu"><a class="anchor" href="#_lookyloo_menu"></a>Lookyloo Menu</h2>
 <div class="sectionbody">
-<div class="ulist">
-<ul>
-<li>
-<p><strong>New capture</strong>: Start a new capture</p>
-</li>
-<li>
-<p><strong>Monitor capture</strong>: (Optional) Monitor the capture</p>
-</li>
-<li>
-<p><strong>Report suspicious capture</strong>: (Optional) Send a notification to the entity managing the platform</p>
-</li>
-<li>
-<p><strong>Capture</strong></p>
-<div class="ulist">
-<ul>
-<li>
-<p><strong>Capture Details</strong>: Show details about the capture</p>
-</li>
-<li>
-<p><strong>Statistics</strong>: Overview of the number of unique URLs/Hostnames, and cookies present in the capture</p>
-</li>
-<li>
-<p><strong>Page screenshot</strong>: Show the screenshot of the page as it yould be displayed in the browser</p>
-</li>
-</ul>
-</div>
-</li>
-<li>
-<p><strong>Analytical Tools</strong></p>
-<div class="ulist">
-<ul>
-<li>
-<p><strong>Third Party Reports</strong>: (Optional) Query 3rd party services and display the result</p>
-</li>
-<li>
-<p><strong>Historical lookups</strong>: Historical data and context about this capture</p>
-</li>
-<li>
-<p><strong>Hashlookup hits</strong>: Hits in Hashlookup</p>
-</li>
-<li>
-<p><strong>Resources</strong>: All resources contained in the tree</p>
-</li>
-<li>
-<p><strong>Hostnames</strong>: All hostnames contained in the tree</p>
-</li>
-<li>
-<p><strong>URLs</strong>: All URLs contained in the tree</p>
-</li>
-<li>
-<p><strong>Favicons</strong>: Favicons found on the rendered page</p>
-</li>
-<li>
-<p><strong>(Fuzzy)Hashes types</strong>: Compare hashes of the rendered page</p>
-</li>
-<li>
-<p><strong>Other Identifiers</strong>: Identifiers found on the rendered page</p>
-</li>
-</ul>
-</div>
-</li>
-<li>
-<p><strong>Actions</strong></p>
-<div class="ulist">
-<ul>
-<li>
-<p><strong>Subsequent Captures</strong>: List all the URLs in the landing page and trigger subsequent capture while keeping the session (useragent, cookies, referer)</p>
-</li>
-<li>
-<p><strong>Re-Capture</strong>: Submit the URL again</p>
-</li>
-<li>
-<p><strong>Download elements</strong>: Download specific elements of the capture</p>
-</li>
-</ul>
-</div>
-</li>
-<li>
-<p><strong>Admin only</strong></p>
-<div class="ulist">
-<ul>
-<li>
-<p><strong>Rebuild capture</strong>: Rebuild the capture</p>
-</li>
-<li>
-<p><strong>Hide capture</strong>: Remove the capture from the public side and hide it</p>
-</li>
-<li>
-<p><strong>Remove capture</strong>: Remove the capture from Lookyloo</p>
-</li>
-<li>
-<p><strong>Prepare push to MISP</strong>: (Optional) Push the URL to MISP</p>
-</li>
-<li>
-<p><strong>Search events in MISP</strong>: (Optional) Look for events in MISP containing the URLs</p>
-</li>
-<li>
-<p><strong>Logout</strong>: Log out the current user</p>
-</li>
-</ul>
-</div>
-</li>
-<li>
-<p><strong>Extras</strong></p>
-<div class="ulist">
-<ul>
-<li>
-<p><strong>Manage categories</strong>: (Optional) Manage the categories</p>
-</li>
-<li>
-<p><strong>Unbookmark all nodes</strong>: (Optional) Unbookmark all marked nodes</p>
-</li>
-<li>
-<p><strong>Mark all the captures' entries as known</strong>: (Optional) Mark the capture as legitimate</p>
-</li>
-</ul>
-</div>
-</li>
-<li>
-<p><strong>?</strong>: Link to Lookyloo&#8217;s documentation</p>
-</li>
-</ul>
-</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Menu</th>
+<th class="tableblock halign-left valign-top">Use it to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Capture</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Review capture settings, statistics, the page screenshot, and available browser artifacts such as console messages.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Analysis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Browse resources, IP addresses, hostnames, and URLs in the capture. Configured integrations can also provide reports and historical lookups.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Actions</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reopen the capture form with the previous settings using <strong>Re-capture</strong>, start from a link on the rendered page with <strong>Subsequent captures</strong>, or open <strong>Visibility and sharing</strong> when available.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Download</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Save the screenshot, HTTP archive (HAR), or full capture ZIP.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Admin</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Manage the capture, for example by rebuilding its tree or removing the capture. This menu appears when signed in.</p></td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 <div class="sect1">
 <h2 id="_legend"><a class="anchor" href="#_legend"></a>Legend</h2>
 <div class="sectionbody">
+<div class="paragraph">
+<p>Open <strong>Legend &amp; filter</strong> at the bottom right. Each count shows how many nodes have the icon. Select an entry to highlight those nodes and dim the others. If you select several entries, a node is highlighted when it matches any selected entry. Select <strong>Clear the filter</strong> to restore the full view.</p>
+</div>
 <div class="imageblock">
 <div class="content">
-<img src="_images/sample_github_legend.png" alt="sample github legend">
+<img src="_images/capture-legend-v1432.png" alt="Lookyloo legend with a resource filter selected and a count of matching nodes">
 </div>
+<div class="title">Figure 2. The legend highlights nodes that match the selected resource type</div>
 </div>
-<div class="ulist">
-<ul>
-<li>
-<p><strong>Unencrypted requests</strong>: At least one for the requests in the node is unencrypted (HTTP).</p>
-</li>
-<li>
-<p><strong>Empty responses</strong>: All the responses in the node are empty.</p>
-</li>
-<li>
-<p><strong>Cookie received</strong>: The responses contain cookies.</p>
-</li>
-<li>
-<p><strong>Cookie read</strong>: The requests contain cookies (cookies are sent to the server).</p>
-</li>
-<li>
-<p><strong>Redirect</strong>: The requests contain redirects.</p>
-</li>
-<li>
-<p><strong>iFrame</strong>: The responses are loaded from iFrames.</p>
-</li>
-<li>
-<p><strong>Javascript</strong>: The responses contain javascript.</p>
-</li>
-<li>
-<p><strong>Font</strong>: The responses contain fonts.</p>
-</li>
-<li>
-<p><strong>HTML</strong>: The responses contain HTML.</p>
-</li>
-<li>
-<p><strong>JSON</strong>: The responses contain Json.</p>
-</li>
-<li>
-<p><strong>CSS</strong>: The responses contain CSS.</p>
-</li>
-<li>
-<p><strong>EXE</strong>: The responses contain executables.</p>
-</li>
-<li>
-<p><strong>Image</strong>: The responses contain images.</p>
-</li>
-<li>
-<p><strong>Video</strong>: The responses contain videos.</p>
-</li>
-<li>
-<p><strong>Unknown content</strong>: The content of the responses is unknown.</p>
-</li>
-<li>
-<p><strong>Downloaded file</strong>: The node contains a downloaded file.</p>
-</li>
-</ul>
+<div class="paragraph">
+<p>For a quick walkthrough from URL submission to inspecting the result, see <a href="usage.html" class="xref page">Usage</a>.</p>
 </div>
 </div>
 </div>
