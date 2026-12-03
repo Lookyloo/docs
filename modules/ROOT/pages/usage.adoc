@@ -1,165 +1,76 @@
 = Usage
 
+This guide follows the capture form and tree in link:https://github.com/Lookyloo/lookyloo/releases/tag/v1.43.2[Lookyloo v1.43.2]. Your instance may show additional options depending on its configuration and whether you are signed in.
+
 == Before You Begin
 
-Before you start using lookyloo, you should be familiar with a few xref:concepts.adoc[concepts],
-otherwise it won't make much sense.
-
-We strongly recommend to setup and use your own Lookyloo instance, especially if you're using it a lot
-or are submitting URLs you'd rather not have publicly available to anyone using the demo instance.
-
-If you're fine with that, and just want to give it a try, you can start a Lookyloo capture navigating
-to our link:https://lookyloo.circl.lu/[demo instance]. On the loaded page click **Start a new capture**.
+Try a harmless public page such as `https://example.com/` on the link:https://lookyloo.circl.lu/[demo instance]. Use your own xref:installation.adoc[Lookyloo instance] for captures that include sensitive URLs, documents, cookies, or headers. Instance administrators can access every capture, regardless of the visibility you select.
 
 == Start a New Capture
 
-This is the entry point when you want to investigate a website. You must give a URL, or submit a document, but all the other fields are optional.
+. Select *New capture* in the site header.
+. In *What to capture*, enter the full URL on the *URL(s)* tab. Turn on *Multiple captures* to enter one URL per line. To open a local file in the capture browser, use *Web enabled document* and upload a browser-readable file such as an HTML document.
+. Open *Privacy* and choose who can find or open the capture. The default is set by the instance.
+. Leave the other settings at their defaults for your first capture. Select *Start looking!* and wait for the capture tree to open.
 
-=== URL
+.Capture form with an example URL and Unlisted visibility selected
+image::capture-form-v1432.png[The What to capture and Privacy sections of the Lookyloo capture form]
 
-image::capture_url.png[URL(s) capture field]
+[cols="1,3",options="header"]
+|===
+|Visibility |Who can find or open the capture
 
-The only required field is the **URL**, which is the URL you want to capture. It might be the
-index page of the domain to capture:
+|Public
+|Appears in the public capture list.
 
-* link:example.com[example.com]
+|Unlisted
+|Stays out of the public capture list. Anyone with the capture link can open it.
 
-Or a more complete URL:
-
-* link:https://www.iana.org/domains/reserved[https://www.iana.org/domains/reserved]
-
-If you tick the multiple capture box, you can capture multiple URLs ar once (one per line).
-
-=== Web enabled document
-
-image::capture_doc.png[Web document capture field]
-
-You can select a file (preferably HTML) on your disk and submit it to Lookyloo.
+|Private
+|Requires a link containing the access seed. You can set when the seed expires.
+|===
 
 === Browser Configuration
 
-image::capture_browser_config.png[Configuration options for the browser doing the capture]
+Open *Browser* to change the user agent. Use the default, choose an operating system and browser from the lists, or supply a specific user-agent string. You can also use your own browser's user agent. A distinctive string may reveal information about your browser.
 
-Lookyloo will **always** use a dedicated browser (link://playwright.dev/python/[playwright]),
-but you can pass it parameters, such as the user agent.
-
-The user agents listed on the page can come from two sources:
-
-1. (Default on a fresh instance) the most recent link:https://github.com/Lookyloo/lookyloo/tree/main/user_agents[pre-packaged] file.
-2. (Default on the demo instance) dynamically based on the user-agents seen by the web interface the day before (if it is link:https://www.lookyloo.eu/docs/main/lookyloo-configuration.html#_optional_features[configured this way]).
-
-In either case, the most frequently used user-agent will be selected by default,
-it is the one in the last dropdown menu when you load the page.
-
-If you want to use the user-agent of a specific browser on a specific operating system, you can pick one in the lists.
-
-*Or* you pass the user-agent of your own browser by ticking the box.
-
-*Note*: If your browser has a very special user-agent, it may leak information about you.
-
-*Or* you can use the free-text field to pass the string you want as a user agent.
-
-*Note*: The capture may fail because the websites refuses the User-Agent.
+Lookyloo opens the page in a dedicated link:https://playwright.dev/python/[Playwright] browser. The user agent helps determine which browser engine is used. Change it when you need to compare how a page responds to different browsers or devices.
 
 === Capture Configuration
 
-This section will allow you to pass more advanced parameters to the capture, please only use it if you know
-what you're doing, especially if you're using the demo interface, as some of them may contain private information.
+Open *Advanced settings* to change how the browser loads the page. These are the most common settings.
 
-image::capture_config.png[Configuration options the capture itself]
+==== Force a new capture
 
-==== Referer
+In v1.43.2, signed-in users can open *Advanced settings* > *Behaviour* and turn on *Force a new capture*. Use this when you need a fresh result and an identical capture was recently submitted.
 
-The link:https://en.wikipedia.org/wiki/HTTP_referer[referer] is optional but it must be a full URL if you want to use it.
+.The force-capture switch in the Behaviour section
+image::force-new-capture-v1432.png[Force a new capture enabled in the Lookyloo capture form]
 
-*Usecase*: some websites block requests if they're not initiated by an internal URL. If that's the case, pass the required URL in the referer field.
+==== Network and headers
 
-*Note*: It may not be enough and the website may also require a cookie. If it is the case, see below.
-
-=== Do not Track
-
-The link:https://en.wikipedia.org/wiki/Do_Not_Track[DNT] header is optional and will not be set unless you select one of the value (0, 1, null).
-
-*Usecase*: the header is deprecated and will be ignored by many websites. It might still be interested to see how different websites handle its presence.
-
-==== Other HTTP Headers
-
-This is a free text filed where you can pass a list of link:https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers[HTTP headers]
-to the capture. They must be in the following format: `<HEADER_NAME>: <VALUE>`, and one per line. Anything else will be ignored.
-
-*Usecase*: Some websites will redirect you to a specific URL if the `Accept-Language` header is set by your browser.
-
-==== Proxy
-
-The link:https://en.wikipedia.org/wiki/Proxy_server[proxy] is optional but it must follow the format
-provided in the field if you want to use it.
-
-*Usecase*: some websites block requests if they're not initiated from a specific country, or IP block.
-If that's the case, you can pass a proxy to the capture.
-
-*Note*: You need to setup your own proxy server, or you can use tor as a socks5 proxy.
-If you use tor with the default configuration, the socks5 proxy will only be listening
-on 127.0.0.1.
-In order for it to work, the easiest way is to make tor listening on every interfaces
-by adding `SocksPort 0.0.0.0:9050` in `/etc/tor/torrc`, restart tor, and then you can pass
-`socks5://<IP_of_your_host>:9050` in the proxy field of Lookyloo.
-If it doesn't work, try opening `http://<IP_of_your_host>:9050` in your browser. You should
-have a notification from tor telling you it is a socks5 proxy and not an http proxy.
-If you don't have that, something is incorrect with your tor configuration .
+* *Referer* takes the full URL of the page you want the browser to present as the referring page.
+* *Accept-Language* sets the language preference sent to the site.
+* *Other HTTP headers* accepts one `Header-Name: value` entry per line.
+* *Do not Track* sends the selected header value. Sites can ignore this deprecated header.
+* *Proxy* accepts an HTTP(S) or SOCKS5 proxy URL. A predefined proxy selected in *Capture engine* takes precedence.
 
 ==== Cookies
 
-It will be empty by default, but please refer to the related documentation in order to
-initiate a new capture with xref:capture-cookies.adoc[a pre-refined cookie].
+Use *Advanced settings* > *Session & scripts* to upload a cookie file from a supported export. See xref:capture-cookies.adoc[Capture with pre-defined cookies] for the file options.
 
 == Investigate a capture
 
-As a general statement, if something in unclear, you should **move your mouse over** the part of the section that doesn't make sense,
-and it should display a text giving some explanations. If it doesn't, please link:https://github.com/Lookyloo/lookyloo#support[get in touch with us],
-or keep reading this page.
+. Start with the title, submitted URL, and redirect count in the capture bar. Select the thumbnail or choose *Capture* > *Page screenshot* to see what the browser rendered.
+. Follow the tree from its first hostname toward the rendered page. Select a hostname to inspect its requests and responses.
+. Open the *Legend & filter* panel and select a type such as *HTML* to highlight matching nodes. The rest of the tree stays visible for context.
+. Open *Analysis* > *Hostnames* or *URLs* for a complete list, or use *Download* > *HTTP archive (HAR)* to save the recorded requests and responses.
 
-=== Nodes
-
-Simple example with the initial URL `github.com`.
-
-image:node1.png[landing page github]
-
-* The node with a thumbnail of the screenshot is the page as it would be displayed in your browser (after all the redirects).
-  Click on the image to see the screenshot fullscreen.
-* This node contains one single URL, the content of the response is an HTML page
-* The response from the server has 3 cookies
-
-image:node2.png[redirect]
-
-* In order to get to the landing page, we went from a unencrypted URL (http) to an encrypted one (https)
-* The initial response was empty, it generally means that the redirect was made by the server directly (3XX HTTP code)
-
-image:node3.png[resources on the page]
-
-* The landing page loads resources from two different hostnames (`github.githubassets.com` and `avatars.githubusercontent.com`)
-* 113 resources are loaded from `github.githubassets.com` (9 javascript, 4 CSS, 80 images, 6 videos)
-* 24 resources are loaded from `avatars.githubusercontent.com` (all images)
-
-image:node4.png[resources in resources]
-
-* some of the URLs in the node `github.githubassets.com` are themselves loading content from URLs on `github.githubassets.com` (8 fonts).
-  It will most probably come from the CSS in the parent node.
-
-In order to investigate it further, we can click on each of the hostnames and open an investigation popup, more on that below.
+See xref:lookyloo-interface.adoc[Lookyloo Interface] for the updated menus, zoom controls, and legend.
 
 === Hostnode popup
 
-Clicking on the first node `github.githubassets.com` opens the following pop-up:
+Select a hostname in the tree to open the investigation popup. For each URL in that node, the popup shows the request method, HTTP status, and response size. Expand *HTTP Headers* under *Request* or *Response* to see what the browser sent or received. When available, you can also download the rendered HTML or inspect embedded resources.
 
-image:investigation1.png[investigation popup]
-
-* You will see every URL aggregated in that node
-* You can do a lot of things from there:
-  - Get every resource loaded from the server
-  - See if they are present in other captures (correlation by hash)
-  - See the HTTP status code of the response
-  - Download all the URLs and hashes
-  - Get the cookies received of sent for each HTTP request
-  - Copy individual URLs
-  - If you put pur mouse over the image icon, it will display the image
-
+.Request and response details for the example page
+image::hostname-requests-v1432.png[The hostname popup showing a GET request and a 200 response with expandable HTTP headers]

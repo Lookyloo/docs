@@ -9,6 +9,4 @@ Use Lookyloo to map the journey a website page takes - from entering the initial
 
 == Lookyloo in Action
 
-Here is an example of what happens if you enter the URL `github.com` in an address bar:
-
-image::sample_github.png[Lookyloo Github capture]
+To try a public example, follow the xref:usage.adoc[capture walkthrough]. The xref:lookyloo-interface.adoc[interface guide] shows how to follow requests in the capture tree and narrow the view with the legend.

@@ -202,27 +202,34 @@
 <h1 class="page">Update Lookyloo</h1>
 <div id="preamble">
 <div class="sectionbody">
-<div class="admonitionblock important">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-important" title="Important"></i>
-</td>
-<td class="content">
 <div class="paragraph">
-<p>It assumes you installed lookyloo with the procedure describe on this website.</p>
-</div>
-</td>
-</tr>
-</table>
+<p>Use these steps for a <a href="install-lookyloo.html" class="xref page">Lookyloo installation from a Git checkout</a>. For a container deployment, follow the <a href="install-lookyloo-docker.html" class="xref page">Docker guide</a>.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_update_lookyloo"><a class="anchor" href="#_update_lookyloo"></a>Update lookyloo</h2>
+<h2 id="_before_updating"><a class="anchor" href="#_before_updating"></a>Before updating</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Review the <a href="https://github.com/Lookyloo/lookyloo/releases/tag/v1.43.2">v1.43.2 release notes</a> for the capture tree redesign and security fix. See the <a href="lookyloo-interface.html" class="xref page">interface guide</a> for the new toolbar and legend.</p>
+</li>
+<li>
+<p>Check the <a href="install-lookyloo.html" class="xref page">installation requirements</a>. Lookyloo v1.43.2 requires Python 3.11 or later (below 3.16) and Valkey 8 or later.</p>
+</li>
+<li>
+<p>Back up your instance configuration and capture data before upgrading.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_update_lookyloo"><a class="anchor" href="#_update_lookyloo"></a>Update Lookyloo</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The recommended way to update Lookyloo is to run the following command, from the directory you cloned lookyloo into:</p>
+<p>From your Lookyloo application checkout, run:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -230,70 +237,31 @@
 </div>
 </div>
 <div class="paragraph">
-<p>It will do the following (you can stop at any point if you hit <code>n</code>):</p>
+<p>The updater prompts before making changes. It pulls the checkout&#8217;s configured upstream branch, installs the locked Python dependencies and Playwright browsers, validates and refreshes the configuration, downloads web assets, and restarts Lookyloo. If the pull changes the updater itself, it stops and asks you to run the command again.</p>
 </div>
-<div class="olist arabic">
-<ol class="arabic">
-<li>
-<p>Pull the lookyloo repository.</p>
-<div class="literalblock">
-<div class="content">
-<pre>**Note**: if the update script is modified by the pull, the script will stop
-          and you will be asked to re-run it.</pre>
-</div>
-</div>
-</li>
-<li>
-<p>Make sure the version of poetry you&#8217;re using is recent enough.</p>
-</li>
-<li>
-<p>Install the right version of the dependencies.</p>
-</li>
-<li>
-<p>Validate the current status of the configuration files.</p>
-</li>
-<li>
-<p>Update the configuration files with the default values from the sample file (if missing).</p>
-</li>
-<li>
-<p>Pull the expected version of the 3rd party javascript dependencies.</p>
-</li>
-<li>
-<p>Restart the website and the other scripts.</p>
-</li>
-</ol>
-</div>
-<div class="admonitionblock important">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-important" title="Important"></i>
-</td>
-<td class="content">
 <div class="paragraph">
-<p>The sections below are only required if the tools have been updated, or if upgrading lookyloo suggests you to do so.</p>
-</div>
-</td>
-</tr>
-</table>
+<p>After the restart, open the web interface, check the version in the footer, and <a href="usage.html" class="xref page">submit a test capture</a>. Confirm that the tree and its <strong>Legend &amp; filter</strong> panel load.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_update_poetry"><a class="anchor" href="#_update_poetry"></a>Update poetry</h2>
+<h2 id="_update_poetry"><a class="anchor" href="#_update_poetry"></a>Update Poetry</h2>
 <div class="sectionbody">
+<div class="paragraph">
+<p>If the updater asks for a newer Poetry version, use the method you originally used to install Poetry. With the official Poetry installer, run:</p>
+</div>
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">poetry self update</code></pre>
 </div>
 </div>
-<div class="sect2">
-<h3 id="_update_valkey"><a class="anchor" href="#_update_valkey"></a>Update Valkey</h3>
-<div class="paragraph">
-<p>It requires to shutdown lookyloo completely.</p>
 </div>
+</div>
+<div class="sect1">
+<h2 id="_update_valkey"><a class="anchor" href="#_update_valkey"></a>Update Valkey</h2>
+<div class="sectionbody">
 <div class="paragraph">
-<p>From the lookyloo repository:</p>
+<p>Stop Lookyloo before updating Valkey. From the Lookyloo checkout, run:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -301,22 +269,22 @@
 </div>
 </div>
 <div class="paragraph">
-<p>From the directory you cloned valkey into:</p>
+<p>If you built Valkey from source, switch to your Valkey checkout. Choose the release ref you want to install. For example, to build Valkey from the 8.0 branch, run:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash"># Optional: git checkout &lt;version&gt;
-git pull
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">git fetch --tags
+git checkout 8.0
+git pull --ff-only
 make</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Then, back in the lookyloo repository:</p>
+<p>Return to the Lookyloo checkout and run:</p>
 </div>
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">poetry run start</code></pre>
-</div>
 </div>
 </div>
 </div>
