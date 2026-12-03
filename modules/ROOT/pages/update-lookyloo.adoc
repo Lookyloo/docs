@@ -1,65 +1,58 @@
 [id="update-lookyloo"]
 = Update Lookyloo
 
-[IMPORTANT]
-====
-It assumes you installed lookyloo with the procedure describe on this website.
-====
+Use these steps for a xref:install-lookyloo.adoc[Lookyloo installation from a Git checkout]. For a container deployment, follow the xref:install-lookyloo-docker.adoc[Docker guide].
 
-== Update lookyloo
+== Before updating
 
-The recommended way to update Lookyloo is to run the following command, from the directory you cloned lookyloo into:
+* Review the link:https://github.com/Lookyloo/lookyloo/releases/tag/v1.43.2[v1.43.2 release notes] for the capture tree redesign and security fix. See the xref:lookyloo-interface.adoc[interface guide] for the new toolbar and legend.
+* Check the xref:install-lookyloo.adoc[installation requirements]. Lookyloo v1.43.2 requires Python 3.11 or later (below 3.16) and Valkey 8 or later.
+* Back up your instance configuration and capture data before upgrading.
 
-```bash
+== Update Lookyloo
+
+From your Lookyloo application checkout, run:
+
+[source,bash]
+----
 poetry run update
-```
+----
 
-It will do the following (you can stop at any point if you hit `n`):
+The updater prompts before making changes. It pulls the checkout's configured upstream branch, installs the locked Python dependencies and Playwright browsers, validates and refreshes the configuration, downloads web assets, and restarts Lookyloo. If the pull changes the updater itself, it stops and asks you to run the command again.
 
-1. Pull the lookyloo repository.
+After the restart, open the web interface, check the version in the footer, and xref:usage.adoc[submit a test capture]. Confirm that the tree and its *Legend & filter* panel load.
 
-   **Note**: if the update script is modified by the pull, the script will stop
-             and you will be asked to re-run it.
+== Update Poetry
 
-2. Make sure the version of poetry you're using is recent enough.
-3. Install the right version of the dependencies.
-4. Validate the current status of the configuration files.
-5. Update the configuration files with the default values from the sample file (if missing).
-6. Pull the expected version of the 3rd party javascript dependencies.
-7. Restart the website and the other scripts.
+If the updater asks for a newer Poetry version, use the method you originally used to install Poetry. With the official Poetry installer, run:
 
-
-[IMPORTANT]
-====
-The sections below are only required if the tools have been updated, or if upgrading lookyloo suggests you to do so.
-====
-
-== Update poetry
-
-```bash
+[source,bash]
+----
 poetry self update
-```
+----
 
-=== Update Valkey
+== Update Valkey
 
-It requires to shutdown lookyloo completely.
+Stop Lookyloo before updating Valkey. From the Lookyloo checkout, run:
 
-From the lookyloo repository:
-
-```bash
+[source,bash]
+----
 poetry run stop
-```
+----
 
-From the directory you cloned valkey into:
+If you built Valkey from source, switch to your Valkey checkout. Choose the release ref you want to install. For example, to build Valkey from the 8.0 branch, run:
 
-```bash
-# Optional: git checkout <version>
-git pull
+[source,bash]
+----
+git fetch --tags
+git checkout 8.0
+git pull --ff-only
 make
-```
+----
 
-Then, back in the lookyloo repository:
+Return to the Lookyloo checkout and run:
 
-```bash
+[source,bash]
+----
 poetry run start
-```
+----

@@ -210,7 +210,7 @@
 </td>
 <td class="content">
 <div class="paragraph">
-<p>Requires Python 3.10 or higher (3.12 prefered), prefers Ubuntu 24.04 or more recent (can work on 22.04).</p>
+<p>Lookyloo v1.43.2 supports Python 3.11 through 3.15. Python 3.12 and Ubuntu 24.04 are the recommended starting point for this guide.</p>
 </div>
 </td>
 </tr>
@@ -445,7 +445,7 @@ and the <a href="lookyloo-configuration.html" class="xref page">configuration pa
 <p>Make sure the configuration files are valid, and pull the 3rd party dependencies for the website</p>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">poetry run update --yes</code></pre>
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">poetry run update --init</code></pre>
 </div>
 </div>
 </li>
@@ -467,7 +467,7 @@ and the <a href="lookyloo-configuration.html" class="xref page">configuration pa
 <h2 id="_open_the_website"><a class="anchor" href="#_open_the_website"></a>Open the website</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Unless you changed the default in <code>config/generic.json</code>, the web interface will be reachable at <code><a href="http://0.0.0.0:5100/" class="bare">http://0.0.0.0:5100/</a></code></p>
+<p>Unless you changed the default in <code>config/generic.json</code>, open <code><a href="http://localhost:5100/" class="bare">http://localhost:5100/</a></code> in a browser on the machine running Lookyloo.</p>
 </div>
 <div class="sect2">
 <h3 id="_install_uwhoisd_optional"><a class="anchor" href="#_install_uwhoisd_optional"></a>Install uwhoisd (Optional)</h3>

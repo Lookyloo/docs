@@ -199,185 +199,124 @@
   <div class="content">
 <article class="doc">
 <h1 class="page">Usage</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>This guide follows the capture form and tree in <a href="https://github.com/Lookyloo/lookyloo/releases/tag/v1.43.2">Lookyloo v1.43.2</a>. Your instance may show additional options depending on its configuration and whether you are signed in.</p>
+</div>
+</div>
+</div>
 <div class="sect1">
 <h2 id="_before_you_begin"><a class="anchor" href="#_before_you_begin"></a>Before You Begin</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Before you start using lookyloo, you should be familiar with a few <a href="concepts.html" class="xref page">concepts</a>,
-otherwise it won&#8217;t make much sense.</p>
-</div>
-<div class="paragraph">
-<p>We strongly recommend to setup and use your own Lookyloo instance, especially if you&#8217;re using it a lot
-or are submitting URLs you&#8217;d rather not have publicly available to anyone using the demo instance.</p>
-</div>
-<div class="paragraph">
-<p>If you&#8217;re fine with that, and just want to give it a try, you can start a Lookyloo capture navigating
-to our <a href="https://lookyloo.circl.lu/">demo instance</a>. On the loaded page click <strong>Start a new capture</strong>.</p>
+<p>Try a harmless public page such as <code><a href="https://example.com/" class="bare">https://example.com/</a></code> on the <a href="https://lookyloo.circl.lu/">demo instance</a>. Use your own <a href="installation.html" class="xref page">Lookyloo instance</a> for captures that include sensitive URLs, documents, cookies, or headers. Instance administrators can access every capture, regardless of the visibility you select.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
 <h2 id="_start_a_new_capture"><a class="anchor" href="#_start_a_new_capture"></a>Start a New Capture</h2>
 <div class="sectionbody">
-<div class="paragraph">
-<p>This is the entry point when you want to investigate a website. You must give a URL, or submit a document, but all the other fields are optional.</p>
-</div>
-<div class="sect2">
-<h3 id="_url"><a class="anchor" href="#_url"></a>URL</h3>
-<div class="imageblock">
-<div class="content">
-<img src="_images/capture_url.png" alt="URL(s) capture field">
-</div>
-</div>
-<div class="paragraph">
-<p>The only required field is the <strong>URL</strong>, which is the URL you want to capture. It might be the
-index page of the domain to capture:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p><a href="example.com">example.com</a></p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p>Or a more complete URL:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p><a href="https://www.iana.org/domains/reserved">https://www.iana.org/domains/reserved</a></p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p>If you tick the multiple capture box, you can capture multiple URLs ar once (one per line).</p>
-</div>
-</div>
-<div class="sect2">
-<h3 id="_web_enabled_document"><a class="anchor" href="#_web_enabled_document"></a>Web enabled document</h3>
-<div class="imageblock">
-<div class="content">
-<img src="_images/capture_doc.png" alt="Web document capture field">
-</div>
-</div>
-<div class="paragraph">
-<p>You can select a file (preferably HTML) on your disk and submit it to Lookyloo.</p>
-</div>
-</div>
-<div class="sect2">
-<h3 id="_browser_configuration"><a class="anchor" href="#_browser_configuration"></a>Browser Configuration</h3>
-<div class="imageblock">
-<div class="content">
-<img src="_images/capture_browser_config.png" alt="Configuration options for the browser doing the capture">
-</div>
-</div>
-<div class="paragraph">
-<p>Lookyloo will <strong>always</strong> use a dedicated browser (<a href="//playwright.dev/python/">playwright</a>),
-but you can pass it parameters, such as the user agent.</p>
-</div>
-<div class="paragraph">
-<p>The user agents listed on the page can come from two sources:</p>
-</div>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>(Default on a fresh instance) the most recent <a href="https://github.com/Lookyloo/lookyloo/tree/main/user_agents">pre-packaged</a> file.</p>
+<p>Select <strong>New capture</strong> in the site header.</p>
 </li>
 <li>
-<p>(Default on the demo instance) dynamically based on the user-agents seen by the web interface the day before (if it is <a href="https://www.lookyloo.eu/docs/main/lookyloo-configuration.html#_optional_features">configured this way</a>).</p>
+<p>In <strong>What to capture</strong>, enter the full URL on the <strong>URL(s)</strong> tab. Turn on <strong>Multiple captures</strong> to enter one URL per line. To open a local file in the capture browser, use <strong>Web enabled document</strong> and upload a browser-readable file such as an HTML document.</p>
+</li>
+<li>
+<p>Open <strong>Privacy</strong> and choose who can find or open the capture. The default is set by the instance.</p>
+</li>
+<li>
+<p>Leave the other settings at their defaults for your first capture. Select <strong>Start looking!</strong> and wait for the capture tree to open.</p>
 </li>
 </ol>
 </div>
+<div class="imageblock">
+<div class="content">
+<img src="_images/capture-form-v1432.png" alt="The What to capture and Privacy sections of the Lookyloo capture form">
+</div>
+<div class="title">Figure 1. Capture form with an example URL and Unlisted visibility selected</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Visibility</th>
+<th class="tableblock halign-left valign-top">Who can find or open the capture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Public</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Appears in the public capture list.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Unlisted</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Stays out of the public capture list. Anyone with the capture link can open it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Private</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Requires a link containing the access seed. You can set when the seed expires.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect2">
+<h3 id="_browser_configuration"><a class="anchor" href="#_browser_configuration"></a>Browser Configuration</h3>
 <div class="paragraph">
-<p>In either case, the most frequently used user-agent will be selected by default,
-it is the one in the last dropdown menu when you load the page.</p>
+<p>Open <strong>Browser</strong> to change the user agent. Use the default, choose an operating system and browser from the lists, or supply a specific user-agent string. You can also use your own browser&#8217;s user agent. A distinctive string may reveal information about your browser.</p>
 </div>
 <div class="paragraph">
-<p>If you want to use the user-agent of a specific browser on a specific operating system, you can pick one in the lists.</p>
-</div>
-<div class="paragraph">
-<p><strong>Or</strong> you pass the user-agent of your own browser by ticking the box.</p>
-</div>
-<div class="paragraph">
-<p><strong>Note</strong>: If your browser has a very special user-agent, it may leak information about you.</p>
-</div>
-<div class="paragraph">
-<p><strong>Or</strong> you can use the free-text field to pass the string you want as a user agent.</p>
-</div>
-<div class="paragraph">
-<p><strong>Note</strong>: The capture may fail because the websites refuses the User-Agent.</p>
+<p>Lookyloo opens the page in a dedicated <a href="https://playwright.dev/python/">Playwright</a> browser. The user agent helps determine which browser engine is used. Change it when you need to compare how a page responds to different browsers or devices.</p>
 </div>
 </div>
 <div class="sect2">
 <h3 id="_capture_configuration"><a class="anchor" href="#_capture_configuration"></a>Capture Configuration</h3>
 <div class="paragraph">
-<p>This section will allow you to pass more advanced parameters to the capture, please only use it if you know
-what you&#8217;re doing, especially if you&#8217;re using the demo interface, as some of them may contain private information.</p>
+<p>Open <strong>Advanced settings</strong> to change how the browser loads the page. These are the most common settings.</p>
+</div>
+<div class="sect3">
+<h4 id="_force_a_new_capture"><a class="anchor" href="#_force_a_new_capture"></a>Force a new capture</h4>
+<div class="paragraph">
+<p>In v1.43.2, signed-in users can open <strong>Advanced settings</strong> &gt; <strong>Behaviour</strong> and turn on <strong>Force a new capture</strong>. Use this when you need a fresh result and an identical capture was recently submitted.</p>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="_images/capture_config.png" alt="Configuration options the capture itself">
+<img src="_images/force-new-capture-v1432.png" alt="Force a new capture enabled in the Lookyloo capture form">
+</div>
+<div class="title">Figure 2. The force-capture switch in the Behaviour section</div>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_referer"><a class="anchor" href="#_referer"></a>Referer</h4>
-<div class="paragraph">
-<p>The <a href="https://en.wikipedia.org/wiki/HTTP_referer">referer</a> is optional but it must be a full URL if you want to use it.</p>
-</div>
-<div class="paragraph">
-<p><strong>Usecase</strong>: some websites block requests if they&#8217;re not initiated by an internal URL. If that&#8217;s the case, pass the required URL in the referer field.</p>
-</div>
-<div class="paragraph">
-<p><strong>Note</strong>: It may not be enough and the website may also require a cookie. If it is the case, see below.</p>
-</div>
-</div>
-</div>
-<div class="sect2">
-<h3 id="_do_not_track"><a class="anchor" href="#_do_not_track"></a>Do not Track</h3>
-<div class="paragraph">
-<p>The <a href="https://en.wikipedia.org/wiki/Do_Not_Track">DNT</a> header is optional and will not be set unless you select one of the value (0, 1, null).</p>
-</div>
-<div class="paragraph">
-<p><strong>Usecase</strong>: the header is deprecated and will be ignored by many websites. It might still be interested to see how different websites handle its presence.</p>
-</div>
-<div class="sect3">
-<h4 id="_other_http_headers"><a class="anchor" href="#_other_http_headers"></a>Other HTTP Headers</h4>
-<div class="paragraph">
-<p>This is a free text filed where you can pass a list of <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers">HTTP headers</a>
-to the capture. They must be in the following format: <code>&lt;HEADER_NAME&gt;: &lt;VALUE&gt;</code>, and one per line. Anything else will be ignored.</p>
-</div>
-<div class="paragraph">
-<p><strong>Usecase</strong>: Some websites will redirect you to a specific URL if the <code>Accept-Language</code> header is set by your browser.</p>
-</div>
-</div>
-<div class="sect3">
-<h4 id="_proxy"><a class="anchor" href="#_proxy"></a>Proxy</h4>
-<div class="paragraph">
-<p>The <a href="https://en.wikipedia.org/wiki/Proxy_server">proxy</a> is optional but it must follow the format
-provided in the field if you want to use it.</p>
-</div>
-<div class="paragraph">
-<p><strong>Usecase</strong>: some websites block requests if they&#8217;re not initiated from a specific country, or IP block.
-If that&#8217;s the case, you can pass a proxy to the capture.</p>
-</div>
-<div class="paragraph">
-<p><strong>Note</strong>: You need to setup your own proxy server, or you can use tor as a socks5 proxy.
-If you use tor with the default configuration, the socks5 proxy will only be listening
-on 127.0.0.1.
-In order for it to work, the easiest way is to make tor listening on every interfaces
-by adding <code>SocksPort 0.0.0.0:9050</code> in <code>/etc/tor/torrc</code>, restart tor, and then you can pass
-<code>socks5://&lt;IP_of_your_host&gt;:9050</code> in the proxy field of Lookyloo.
-If it doesn&#8217;t work, try opening <code><a href="http://&lt;IP_of_your_host&gt;:9050" class="bare">http://&lt;IP_of_your_host&gt;:9050</a></code> in your browser. You should
-have a notification from tor telling you it is a socks5 proxy and not an http proxy.
-If you don&#8217;t have that, something is incorrect with your tor configuration .</p>
+<h4 id="_network_and_headers"><a class="anchor" href="#_network_and_headers"></a>Network and headers</h4>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Referer</strong> takes the full URL of the page you want the browser to present as the referring page.</p>
+</li>
+<li>
+<p><strong>Accept-Language</strong> sets the language preference sent to the site.</p>
+</li>
+<li>
+<p><strong>Other HTTP headers</strong> accepts one <code>Header-Name: value</code> entry per line.</p>
+</li>
+<li>
+<p><strong>Do not Track</strong> sends the selected header value. Sites can ignore this deprecated header.</p>
+</li>
+<li>
+<p><strong>Proxy</strong> accepts an HTTP(S) or SOCKS5 proxy URL. A predefined proxy selected in <strong>Capture engine</strong> takes precedence.</p>
+</li>
+</ul>
 </div>
 </div>
 <div class="sect3">
 <h4 id="_cookies"><a class="anchor" href="#_cookies"></a>Cookies</h4>
 <div class="paragraph">
-<p>It will be empty by default, but please refer to the related documentation in order to
-initiate a new capture with <a href="capture-cookies.html" class="xref page">a pre-refined cookie</a>.</p>
+<p>Use <strong>Advanced settings</strong> &gt; <strong>Session &amp; scripts</strong> to upload a cookie file from a supported export. See <a href="capture-cookies.html" class="xref page">Capture with pre-defined cookies</a> for the file options.</p>
 </div>
 </div>
 </div>
@@ -386,119 +325,35 @@ initiate a new capture with <a href="capture-cookies.html" class="xref page">a p
 <div class="sect1">
 <h2 id="_investigate_a_capture"><a class="anchor" href="#_investigate_a_capture"></a>Investigate a capture</h2>
 <div class="sectionbody">
-<div class="paragraph">
-<p>As a general statement, if something in unclear, you should <strong>move your mouse over</strong> the part of the section that doesn&#8217;t make sense,
-and it should display a text giving some explanations. If it doesn&#8217;t, please <a href="https://github.com/Lookyloo/lookyloo#support">get in touch with us</a>,
-or keep reading this page.</p>
-</div>
-<div class="sect2">
-<h3 id="_nodes"><a class="anchor" href="#_nodes"></a>Nodes</h3>
-<div class="paragraph">
-<p>Simple example with the initial URL <code>github.com</code>.</p>
-</div>
-<div class="paragraph">
-<p><span class="image"><img src="_images/node1.png" alt="landing page github"></span></p>
-</div>
-<div class="ulist">
-<ul>
+<div class="olist arabic">
+<ol class="arabic">
 <li>
-<p>The node with a thumbnail of the screenshot is the page as it would be displayed in your browser (after all the redirects).
-Click on the image to see the screenshot fullscreen.</p>
+<p>Start with the title, submitted URL, and redirect count in the capture bar. Select the thumbnail or choose <strong>Capture</strong> &gt; <strong>Page screenshot</strong> to see what the browser rendered.</p>
 </li>
 <li>
-<p>This node contains one single URL, the content of the response is an HTML page</p>
+<p>Follow the tree from its first hostname toward the rendered page. Select a hostname to inspect its requests and responses.</p>
 </li>
 <li>
-<p>The response from the server has 3 cookies</p>
+<p>Open the <strong>Legend &amp; filter</strong> panel and select a type such as <strong>HTML</strong> to highlight matching nodes. The rest of the tree stays visible for context.</p>
 </li>
-</ul>
+<li>
+<p>Open <strong>Analysis</strong> &gt; <strong>Hostnames</strong> or <strong>URLs</strong> for a complete list, or use <strong>Download</strong> &gt; <strong>HTTP archive (HAR)</strong> to save the recorded requests and responses.</p>
+</li>
+</ol>
 </div>
 <div class="paragraph">
-<p><span class="image"><img src="_images/node2.png" alt="redirect"></span></p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p>In order to get to the landing page, we went from a unencrypted URL (http) to an encrypted one (https)</p>
-</li>
-<li>
-<p>The initial response was empty, it generally means that the redirect was made by the server directly (3XX HTTP code)</p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p><span class="image"><img src="_images/node3.png" alt="resources on the page"></span></p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p>The landing page loads resources from two different hostnames (<code>github.githubassets.com</code> and <code>avatars.githubusercontent.com</code>)</p>
-</li>
-<li>
-<p>113 resources are loaded from <code>github.githubassets.com</code> (9 javascript, 4 CSS, 80 images, 6 videos)</p>
-</li>
-<li>
-<p>24 resources are loaded from <code>avatars.githubusercontent.com</code> (all images)</p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p><span class="image"><img src="_images/node4.png" alt="resources in resources"></span></p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p>some of the URLs in the node <code>github.githubassets.com</code> are themselves loading content from URLs on <code>github.githubassets.com</code> (8 fonts).
-It will most probably come from the CSS in the parent node.</p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p>In order to investigate it further, we can click on each of the hostnames and open an investigation popup, more on that below.</p>
-</div>
+<p>See <a href="lookyloo-interface.html" class="xref page">Lookyloo Interface</a> for the updated menus, zoom controls, and legend.</p>
 </div>
 <div class="sect2">
 <h3 id="_hostnode_popup"><a class="anchor" href="#_hostnode_popup"></a>Hostnode popup</h3>
 <div class="paragraph">
-<p>Clicking on the first node <code>github.githubassets.com</code> opens the following pop-up:</p>
+<p>Select a hostname in the tree to open the investigation popup. For each URL in that node, the popup shows the request method, HTTP status, and response size. Expand <strong>HTTP Headers</strong> under <strong>Request</strong> or <strong>Response</strong> to see what the browser sent or received. When available, you can also download the rendered HTML or inspect embedded resources.</p>
 </div>
-<div class="paragraph">
-<p><span class="image"><img src="_images/investigation1.png" alt="investigation popup"></span></p>
+<div class="imageblock">
+<div class="content">
+<img src="_images/hostname-requests-v1432.png" alt="The hostname popup showing a GET request and a 200 response with expandable HTTP headers">
 </div>
-<div class="ulist">
-<ul>
-<li>
-<p>You will see every URL aggregated in that node</p>
-</li>
-<li>
-<p>You can do a lot of things from there:</p>
-<div class="ulist">
-<ul>
-<li>
-<p>Get every resource loaded from the server</p>
-</li>
-<li>
-<p>See if they are present in other captures (correlation by hash)</p>
-</li>
-<li>
-<p>See the HTTP status code of the response</p>
-</li>
-<li>
-<p>Download all the URLs and hashes</p>
-</li>
-<li>
-<p>Get the cookies received of sent for each HTTP request</p>
-</li>
-<li>
-<p>Copy individual URLs</p>
-</li>
-<li>
-<p>If you put pur mouse over the image icon, it will display the image</p>
-</li>
-</ul>
-</div>
-</li>
-</ul>
+<div class="title">Figure 3. Request and response details for the example page</div>
 </div>
 </div>
 </div>

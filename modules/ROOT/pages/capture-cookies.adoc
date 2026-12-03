@@ -13,7 +13,7 @@ You can do it by using the following procedure:
 . Search for a domain and tick the Sub-domain box if needed
 . Right clock on the domain you want to export > save to file > `cookies.json`.
 
-On the capture page, select that file and capture the website.
+On the capture page, open *Advanced settings* > *Session & scripts*, upload the file under *Cookies*, and start the capture. Session cookies can grant access to your account. Use a Lookyloo instance you control.
 
 == Replay cookies from an other lookyloo capture
 

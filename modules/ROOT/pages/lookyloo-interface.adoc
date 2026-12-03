@@ -2,72 +2,47 @@
 
 == Capture Visualization
 
-The Lookyloo interface is comprised of the following:
+The capture page in link:https://github.com/Lookyloo/lookyloo/releases/tag/v1.43.2[Lookyloo v1.43.2] has a capture bar across the top and a hostname tree below it. The bar shows the page title, submitted URL, capture time, redirect count, and visibility. Select the thumbnail to open the page screenshot. Use the fold button to leave more room for the tree.
 
-* Tree of Domains
-* Menu (left and top)
-* Legend
-
-image::sample_github.png[GitHub Capture]
+.The redesigned capture page with the capture bar, hostname tree, and zoom controls
+image::capture-tree-v1432.png[Lookyloo capture tree with Capture Analysis Actions and Download menus across the top]
 
 == Tree of Domains
 
-Lookyloo displays a tree of the domains that call one another.
+A node groups URLs by hostname. Follow the branches to see which hosts the browser reached and which supplied resources such as stylesheets or images. Click a hostname to open its request details. The panel lists the URLs and HTTP status codes and lets you inspect individual requests and their resources.
+
+* Drag the tree to move around it.
+* Use *−* and *+* or *Ctrl* plus the mouse wheel to zoom from 25% to 200%. Click the displayed percentage to reset to 100%.
+* Use *Center* to return to the node for the rendered page. If that node is unavailable, Lookyloo centers the first node.
+* Use *Background* to switch between columns, dots, and a plain background.
 
 == Lookyloo Menu
 
-* *New capture*: Start a new capture
-* *Monitor capture*: (Optional) Monitor the capture
-* *Report suspicious capture*: (Optional) Send a notification to the entity managing the platform
-* *Capture*
-** *Capture Details*: Show details about the capture
-** *Statistics*: Overview of the number of unique URLs/Hostnames, and cookies present in the capture
-** *Page screenshot*: Show the screenshot of the page as it yould be displayed in the browser
-* *Analytical Tools*
-** *Third Party Reports*: (Optional) Query 3rd party services and display the result
-** *Historical lookups*: Historical data and context about this capture
-** *Hashlookup hits*: Hits in Hashlookup
-** *Resources*: All resources contained in the tree
-** *Hostnames*: All hostnames contained in the tree
-** *URLs*: All URLs contained in the tree
-** *Favicons*: Favicons found on the rendered page
-** *(Fuzzy)Hashes types*: Compare hashes of the rendered page
-** *Other Identifiers*: Identifiers found on the rendered page
-* *Actions*
-** *Subsequent Captures*: List all the URLs in the landing page and trigger subsequent capture while keeping the session (useragent, cookies, referer)
-** *Re-Capture*: Submit the URL again
-** *Download elements*: Download specific elements of the capture
-* *Admin only*
-** *Rebuild capture*: Rebuild the capture
-** *Hide capture*: Remove the capture from the public side and hide it
-** *Remove capture*: Remove the capture from Lookyloo
-** *Prepare push to MISP*: (Optional) Push the URL to MISP
-** *Search events in MISP*: (Optional) Look for events in MISP containing the URLs
-** *Logout*: Log out the current user
-* *Extras*
-** *Manage categories*: (Optional) Manage the categories
-** *Unbookmark all nodes*: (Optional) Unbookmark all marked nodes
-** *Mark all the captures' entries as known*: (Optional) Mark the capture as legitimate
-* *?*: Link to Lookyloo's documentation
+[cols="1,3",options="header"]
+|===
+|Menu |Use it to
 
+|Capture
+|Review capture settings, statistics, the page screenshot, and available browser artifacts such as console messages.
+
+|Analysis
+|Browse resources, IP addresses, hostnames, and URLs in the capture. Configured integrations can also provide reports and historical lookups.
+
+|Actions
+|Reopen the capture form with the previous settings using *Re-capture*, start from a link on the rendered page with *Subsequent captures*, or open *Visibility and sharing* when available.
+
+|Download
+|Save the screenshot, HTTP archive (HAR), or full capture ZIP.
+
+|Admin
+|Manage the capture, for example by rebuilding its tree or removing the capture. This menu appears when signed in.
+|===
 
 == Legend
 
-image::sample_github_legend.png[]
+Open *Legend & filter* at the bottom right. Each count shows how many nodes have the icon. Select an entry to highlight those nodes and dim the others. If you select several entries, a node is highlighted when it matches any selected entry. Select *Clear the filter* to restore the full view.
 
-* *Unencrypted requests*: At least one for the requests in the node is unencrypted (HTTP).
-* *Empty responses*: All the responses in the node are empty.
-* *Cookie received*: The responses contain cookies.
-* *Cookie read*: The requests contain cookies (cookies are sent to the server).
-* *Redirect*: The requests contain redirects.
-* *iFrame*: The responses are loaded from iFrames.
-* *Javascript*: The responses contain javascript.
-* *Font*: The responses contain fonts.
-* *HTML*: The responses contain HTML.
-* *JSON*: The responses contain Json.
-* *CSS*: The responses contain CSS.
-* *EXE*: The responses contain executables.
-* *Image*: The responses contain images.
-* *Video*: The responses contain videos.
-* *Unknown content*: The content of the responses is unknown.
-* *Downloaded file*: The node contains a downloaded file.
+.The legend highlights nodes that match the selected resource type
+image::capture-legend-v1432.png[Lookyloo legend with a resource filter selected and a count of matching nodes]
+
+For a quick walkthrough from URL submission to inspecting the result, see xref:usage.adoc[].
