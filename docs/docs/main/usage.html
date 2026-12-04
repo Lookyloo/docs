@@ -319,6 +319,53 @@
 <p>Use <strong>Advanced settings</strong> &gt; <strong>Session &amp; scripts</strong> to upload a cookie file from a supported export. See <a href="capture-cookies.html" class="xref page">Capture with pre-defined cookies</a> for the file options.</p>
 </div>
 </div>
+<div class="sect3">
+<h4 id="reuse-storage-state"><a class="anchor" href="#reuse-storage-state"></a>Reuse browser storage</h4>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>In the source capture, open <strong>Capture</strong> &gt; <strong>Storage state</strong> and select the download icon to save the JSON file.</p>
+</li>
+<li>
+<p>In the new capture form, open <strong>Advanced settings</strong> &gt; <strong>Session &amp; scripts</strong> and upload the JSON file under <strong>Storage state</strong>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The file can contain session credentials. Use an instance you control when capturing with authenticated browser state.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="import-capture"><a class="anchor" href="#import-capture"></a>Import an Existing Capture</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>In the site header, open the dropdown beside <strong>New capture</strong> and choose <strong>Submit an existing capture</strong>.</p>
+</li>
+<li>
+<p>Choose one source.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>For a Lookyloo ZIP, upload the file from <strong>Download</strong> &gt; <strong>Full capture (zip)</strong> under <strong>Import full capture</strong>.</p>
+</li>
+<li>
+<p>For a capture on another instance, fill in <strong>Domain</strong> and <strong>Capture UUID</strong> under <strong>Pull Capture</strong>. The destination instance must be able to reach the source and retrieve the capture.</p>
+</li>
+<li>
+<p>For a HAR from a browser or another tool, use <strong>HTTP Archive (HAR) file</strong>. This import is experimental. You can also supply the final <strong>Landing page</strong> URL, a <strong>Screenshot file</strong>, and a <strong>Rendered HTML file</strong>.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Review <strong>Display results on public page</strong> before selecting <strong>Render capture!</strong>. Clear it to keep the import off the public index. A Lookyloo ZIP can also carry its original visibility restrictions.</p>
+</li>
+</ol>
 </div>
 </div>
 </div>
@@ -342,7 +389,7 @@
 </ol>
 </div>
 <div class="paragraph">
-<p>See <a href="lookyloo-interface.html" class="xref page">Lookyloo Interface</a> for the updated menus, zoom controls, and legend.</p>
+<p>See <a href="lookyloo-interface.html#capture-exports" class="xref page">Export Capture Artifacts</a> for Markdown, rendered HTML, and timestamped downloads. See <a href="lookyloo-interface.html" class="xref page">Lookyloo Interface</a> for the menus, zoom controls, and legend.</p>
 </div>
 <div class="sect2">
 <h3 id="_hostnode_popup"><a class="anchor" href="#_hostnode_popup"></a>Hostnode popup</h3>
@@ -355,6 +402,25 @@
 </div>
 <div class="title">Figure 3. Request and response details for the example page</div>
 </div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_find_related_captures"><a class="anchor" href="#_find_related_captures"></a>Find Related Captures</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Open <strong>Search</strong> in the site header and fill in one field. <strong>URL part</strong> accepts a full URL, hostname, domain, public suffix, or top-level domain. You can also search by IP address, cookie name, resource SHA-512 hash, or favicon SHA-512 hash. If you have the favicon file, upload it in the <strong>Favicon</strong> field and Lookyloo computes the hash. Select <strong>Search</strong> to see where the value was observed in indexed captures.</p>
+</div>
+<div class="paragraph">
+<p>From a capture tree, open <strong>Analysis</strong> &gt; <strong>Favicons</strong>, <strong>(Fuzzy) hashes types</strong>, or <strong>Other identifiers</strong> and select a value to find other indexed captures where it appeared.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_built_in_tutorial"><a class="anchor" href="#_built_in_tutorial"></a>Built-in Tutorial</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Open the graduation-cap <strong>Tutorial</strong> menu in the site header. Choose <strong>Start the tour of this page</strong> on a supported page or <strong>Full tour of Lookyloo</strong> to continue through the available pages.</p>
 </div>
 </div>
 </div>
