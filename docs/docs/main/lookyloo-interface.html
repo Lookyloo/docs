@@ -87,7 +87,13 @@
     <a class="nav-link" href="usage.html">Using Lookyloo</a>
 <ul class="nav-list">
   <li class="nav-item is-current-page" data-depth="2">
+    <button class="nav-item-toggle"></button>
     <a class="nav-link" href="lookyloo-interface.html">Lookyloo Interface</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lookyloo-interface-preview.html">Capture interface preview</a>
+  </li>
+</ul>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="lookyloo-integration.html">Integration with 3rd party tools</a>
@@ -200,17 +206,54 @@
   <div class="content">
 <article class="doc">
 <h1 class="page">Lookyloo Interface</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>This guide covers the released interface in <a href="https://github.com/Lookyloo/lookyloo/releases/tag/v1.43.2">Lookyloo v1.43.2</a>. For the latest changes on <code>develop</code>, see <a href="lookyloo-interface-preview.html" class="xref page">Capture interface preview</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="main-navigation"><a class="anchor" href="#main-navigation"></a>Main Navigation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Select the Lookyloo logo to return home. The home page has a quick capture form with device and visibility choices. Use <strong>New capture</strong> or <strong>All capture options</strong> for the full form. The arrow beside <strong>New capture</strong> opens a menu with <strong>Capture a URL or a document</strong> and <strong>Submit an existing capture</strong>.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image" href="_images/lookyloo-navigation.png"><img src="_images/lookyloo-navigation.png" alt="Lookyloo header with Recent captures Search Categories and Help and the New capture menu above the quick capture form"></a>
+</div>
+<div class="title">Figure 1. The home page with the New capture menu open</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Recent captures</strong> opens the full list. Select a row to open its capture tree.</p>
+</li>
+<li>
+<p><strong>Search</strong> finds indexed captures by a value such as a URL, IP address, or resource hash. <strong>Categories</strong> groups captures by tag.</p>
+</li>
+<li>
+<p><strong>Help</strong> links to the user documentation, API documentation, changelog, and project page.</p>
+</li>
+<li>
+<p>The graduation-cap <strong>Tutorial</strong> button opens the tour of the current page or the full site tour. The theme button offers <strong>Light</strong>, <strong>Dark</strong>, and <strong>Auto</strong>.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
 <div class="sect1">
 <h2 id="_capture_visualization"><a class="anchor" href="#_capture_visualization"></a>Capture Visualization</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The capture page in <a href="https://github.com/Lookyloo/lookyloo/releases/tag/v1.43.2">Lookyloo v1.43.2</a> has a capture bar across the top and a hostname tree below it. The bar shows the page title, submitted URL, capture time, redirect count, and visibility. Select the thumbnail to open the page screenshot. Use the fold button to leave more room for the tree.</p>
+<p>The capture page keeps the main navigation above a capture bar and a hostname tree. The capture bar shows the page title, submitted URL, capture time, redirect count, and visibility. Select the thumbnail to open the page screenshot, or use the fold button to leave more space for the tree.</p>
 </div>
 <div class="imageblock">
 <div class="content">
 <img src="_images/capture-tree-v1432.png" alt="Lookyloo capture tree with Capture Analysis Actions and Download menus across the top">
 </div>
-<div class="title">Figure 1. The redesigned capture page with the capture bar, hostname tree, and zoom controls</div>
+<div class="title">Figure 2. The redesigned capture page with the capture bar, hostname tree, and zoom controls</div>
 </div>
 </div>
 </div>
@@ -218,7 +261,7 @@
 <h2 id="_tree_of_domains"><a class="anchor" href="#_tree_of_domains"></a>Tree of Domains</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>A node groups URLs by hostname. Follow the branches to see which hosts the browser reached and which supplied resources such as stylesheets or images. Click a hostname to open its request details. The panel lists the URLs and HTTP status codes and lets you inspect individual requests and their resources.</p>
+<p>A node groups URLs by hostname. Start with the first hostname on the left and follow the branches to see which hosts the browser reached and which supplied resources such as stylesheets or images. The final-page node has an outline and a screenshot thumbnail. Select a hostname to inspect its requests and responses, or use the fold control on a node to hide or expand its branch.</p>
 </div>
 <div class="ulist">
 <ul>
@@ -232,7 +275,7 @@
 <p>Use <strong>Center</strong> to return to the node for the rendered page. If that node is unavailable, Lookyloo centers the first node.</p>
 </li>
 <li>
-<p>Use <strong>Background</strong> to switch between columns, dots, and a plain background.</p>
+<p>Use <strong>Background</strong> to switch between columns, dots, and a plain background. Each column represents one level of the tree.</p>
 </li>
 </ul>
 </div>
@@ -271,7 +314,7 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Admin</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Manage the capture, for example by rebuilding its tree or removing the capture. This menu appears when signed in. If the instance has an Ollama server and model configured, <strong>Ollama report</strong> sends the redirect chain and available page Markdown and screenshot to that server for an automated report.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rebuild the capture tree, push the capture to another Lookyloo instance, or remove it. This menu appears when signed in. If the instance has an Ollama server and model configured, <strong>Ollama report</strong> sends the redirect chain and available page Markdown and screenshot to that server for an automated report.</p></td>
 </tr>
 </tbody>
 </table>
@@ -341,7 +384,7 @@
 <div class="content">
 <img src="_images/capture-legend-v1432.png" alt="Lookyloo legend with a resource filter selected and a count of matching nodes">
 </div>
-<div class="title">Figure 2. The legend highlights nodes that match the selected resource type</div>
+<div class="title">Figure 3. The legend highlights nodes that match the selected resource type</div>
 </div>
 <div class="paragraph">
 <p>For a quick walkthrough from URL submission to inspecting the result, see <a href="usage.html" class="xref page">Usage</a>.</p>

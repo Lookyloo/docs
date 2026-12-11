@@ -87,7 +87,13 @@
     <a class="nav-link" href="usage.html">Using Lookyloo</a>
 <ul class="nav-list">
   <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
     <a class="nav-link" href="lookyloo-interface.html">Lookyloo Interface</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lookyloo-interface-preview.html">Capture interface preview</a>
+  </li>
+</ul>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="lookyloo-integration.html">Integration with 3rd party tools</a>
@@ -269,6 +275,9 @@ Do not enable it (the default) to trigger the captures locally with <a href="htt
 <li>
 <p><code>max_tree_create_time</code>: (v1.17+) The maximal amount of time the creation of a tree can take, capture considered broken after that time.</p>
 </li>
+<li>
+<p><code>pull_allow_list</code> (v1.43.2+) lists the source hosts allowed for <a href="usage.html#import-capture" class="xref page">importing a capture from another Lookyloo instance</a>. Each entry has a display <code>name</code> and an exact <code>hostname</code>, without a scheme, port, or path. An empty list disables remote pulls through the import form.</p>
+</li>
 </ul>
 </div>
 </div>
@@ -306,6 +315,9 @@ If this feature is enabled, add <code>?show_error=1</code> to the URL in the ind
 </li>
 <li>
 <p><code>email</code>: Configuration for sending email notifications</p>
+</li>
+<li>
+<p><code>email.require_reply_to</code> (v1.43.2+) requires a reply email address on the suspicious-capture report form when email reporting is enabled.</p>
 </li>
 <li>
 <p><code>multiple_remote_lacus</code>: (v1.28+) Configuration for multiple remote Lacuses instances</p>

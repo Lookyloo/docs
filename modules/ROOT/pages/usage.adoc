@@ -1,12 +1,14 @@
 = Usage
 
-This guide follows the capture form and tree in link:https://github.com/Lookyloo/lookyloo/releases/tag/v1.43.2[Lookyloo v1.43.2]. Your instance may show additional options depending on its configuration and whether you are signed in.
+This guide follows the capture form and tree in link:https://github.com/Lookyloo/lookyloo/releases/tag/v1.43.2[Lookyloo v1.43.2]. Your instance may show additional options depending on its configuration and whether you are signed in. If selecting a hostname opens a tab beside the tree, follow xref:lookyloo-interface-preview.adoc#node-details[Inspect a node] for the redesigned view.
 
 == Before You Begin
 
 Try a harmless public page such as `https://example.com/` on the link:https://lookyloo.circl.lu/[demo instance]. Use your own xref:installation.adoc[Lookyloo instance] for captures that include sensitive URLs, documents, cookies, or headers. Instance administrators can access every capture, regardless of the visibility you select.
 
 == Start a New Capture
+
+On the home page, paste a URL, choose a device and visibility, and select *Capture*. For multiple URLs, documents, or advanced settings, use the full form.
 
 . Select *New capture* in the site header.
 . In *What to capture*, enter the full URL on the *URL(s)* tab. Turn on *Multiple captures* to enter one URL per line. To open a local file in the capture browser, use *Web enabled document* and upload a browser-readable file such as an HTML document.
@@ -73,7 +75,7 @@ The file can contain session credentials. Use an instance you control when captu
 . In the site header, open the dropdown beside *New capture* and choose *Submit an existing capture*.
 . Choose one source.
   * For a Lookyloo ZIP, upload the file from *Download* > *Full capture (zip)* under *Import full capture*.
-  * For a capture on another instance, fill in *Domain* and *Capture UUID* under *Pull Capture*. The destination instance must be able to reach the source and retrieve the capture.
+  * For a capture on another instance, fill in *Domain* and *Capture UUID* under *Pull Capture*. The destination instance must be able to reach the source and retrieve the capture. It can restrict which source hosts are allowed.
   * For a HAR from a browser or another tool, use *HTTP Archive (HAR) file*. This import is experimental. You can also supply the final *Landing page* URL, a *Screenshot file*, and a *Rendered HTML file*.
 . Review *Display results on public page* before selecting *Render capture!*. Clear it to keep the import off the public index. A Lookyloo ZIP can also carry its original visibility restrictions.
 
@@ -95,7 +97,7 @@ image::hostname-requests-v1432.png[The hostname popup showing a GET request and 
 
 == Find Related Captures
 
-Open *Search* in the site header and fill in one field. *URL part* accepts a full URL, hostname, domain, public suffix, or top-level domain. You can also search by IP address, cookie name, resource SHA-512 hash, or favicon SHA-512 hash. If you have the favicon file, upload it in the *Favicon* field and Lookyloo computes the hash. Select *Search* to see where the value was observed in indexed captures.
+Open *Search* in the site header and fill in one field. The other fields become available again when you clear it. *URL part* accepts a full URL, hostname, domain, public suffix, or top-level domain. You can also search by IP address, cookie name, resource SHA-512 hash, or favicon SHA-512 hash. If you have the favicon file, upload it in the *Favicon* field and Lookyloo computes the hash. Select *Search* to see where the value was observed in indexed captures.
 
 From a capture tree, open *Analysis* > *Favicons*, *(Fuzzy) hashes types*, or *Other identifiers* and select a value to find other indexed captures where it appeared.
 

@@ -34,6 +34,7 @@ This document will explain them in more details.
                   Do not enable it (the default) to trigger the captures locally with https://github.com/ail-project/lacuscore[LacusCore].
 * `max_capture_time`: (v1.17+) The maximal amount of time a capture is allowed to take. After that time, the capture is killed regardless its status.
 * `max_tree_create_time`: (v1.17+) The maximal amount of time the creation of a tree can take, capture considered broken after that time.
+* `pull_allow_list` (v1.43.2+) lists the source hosts allowed for xref:usage.adoc#import-capture[importing a capture from another Lookyloo instance]. Each entry has a display `name` and an exact `hostname`, without a scheme, port, or path. An empty list disables remote pulls through the import form.
 
 == Optional features
 
@@ -48,6 +49,7 @@ This document will explain them in more details.
 * `auto_trigger_modules`: Automatically trigger the modules when the tree is loaded and when the capture is cached
 * `enable_mail_notification`: Allow users to notify a pre-configured email address about a specific capture
 * `email`: Configuration for sending email notifications
+* `email.require_reply_to` (v1.43.2+) requires a reply email address on the suspicious-capture report form when email reporting is enabled.
 * `multiple_remote_lacus`: (v1.28+) Configuration for multiple remote Lacuses instances
 * `trusted_timestamp_settings`: (v1.32+) Settings for a Trusted timestamp service. (ignored if using Lacus)
 # `force_trusted_timestamp`: (v1.32+) Request a Trusted timestamp for every capture (ignored if not configured on Lookyloo or lacus)

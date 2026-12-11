@@ -1,20 +1,35 @@
 = Lookyloo Interface
 
+This guide covers the released interface in link:https://github.com/Lookyloo/lookyloo/releases/tag/v1.43.2[Lookyloo v1.43.2]. For the latest changes on `develop`, see xref:lookyloo-interface-preview.adoc[Capture interface preview].
+
+[#main-navigation]
+== Main Navigation
+
+Select the Lookyloo logo to return home. The home page has a quick capture form with device and visibility choices. Use *New capture* or *All capture options* for the full form. The arrow beside *New capture* opens a menu with *Capture a URL or a document* and *Submit an existing capture*.
+
+.The home page with the New capture menu open
+image::lookyloo-navigation.png[Lookyloo header with Recent captures Search Categories and Help and the New capture menu above the quick capture form,link=self]
+
+* *Recent captures* opens the full list. Select a row to open its capture tree.
+* *Search* finds indexed captures by a value such as a URL, IP address, or resource hash. *Categories* groups captures by tag.
+* *Help* links to the user documentation, API documentation, changelog, and project page.
+* The graduation-cap *Tutorial* button opens the tour of the current page or the full site tour. The theme button offers *Light*, *Dark*, and *Auto*.
+
 == Capture Visualization
 
-The capture page in link:https://github.com/Lookyloo/lookyloo/releases/tag/v1.43.2[Lookyloo v1.43.2] has a capture bar across the top and a hostname tree below it. The bar shows the page title, submitted URL, capture time, redirect count, and visibility. Select the thumbnail to open the page screenshot. Use the fold button to leave more room for the tree.
+The capture page keeps the main navigation above a capture bar and a hostname tree. The capture bar shows the page title, submitted URL, capture time, redirect count, and visibility. Select the thumbnail to open the page screenshot, or use the fold button to leave more space for the tree.
 
 .The redesigned capture page with the capture bar, hostname tree, and zoom controls
 image::capture-tree-v1432.png[Lookyloo capture tree with Capture Analysis Actions and Download menus across the top]
 
 == Tree of Domains
 
-A node groups URLs by hostname. Follow the branches to see which hosts the browser reached and which supplied resources such as stylesheets or images. Click a hostname to open its request details. The panel lists the URLs and HTTP status codes and lets you inspect individual requests and their resources.
+A node groups URLs by hostname. Start with the first hostname on the left and follow the branches to see which hosts the browser reached and which supplied resources such as stylesheets or images. The final-page node has an outline and a screenshot thumbnail. Select a hostname to inspect its requests and responses, or use the fold control on a node to hide or expand its branch.
 
 * Drag the tree to move around it.
 * Use *−* and *+* or *Ctrl* plus the mouse wheel to zoom from 25% to 200%. Click the displayed percentage to reset to 100%.
 * Use *Center* to return to the node for the rendered page. If that node is unavailable, Lookyloo centers the first node.
-* Use *Background* to switch between columns, dots, and a plain background.
+* Use *Background* to switch between columns, dots, and a plain background. Each column represents one level of the tree.
 
 == Lookyloo Menu
 
@@ -35,7 +50,7 @@ A node groups URLs by hostname. Follow the branches to see which hosts the brows
 |Save the screenshot, HTTP archive (HAR), or full capture ZIP. Open *Forensic acquisition* for xref:lookyloo-interface.adoc#capture-exports[Markdown and other exports].
 
 |Admin
-|Manage the capture, for example by rebuilding its tree or removing the capture. This menu appears when signed in. If the instance has an Ollama server and model configured, *Ollama report* sends the redirect chain and available page Markdown and screenshot to that server for an automated report.
+|Rebuild the capture tree, push the capture to another Lookyloo instance, or remove it. This menu appears when signed in. If the instance has an Ollama server and model configured, *Ollama report* sends the redirect chain and available page Markdown and screenshot to that server for an automated report.
 |===
 
 [#capture-exports]

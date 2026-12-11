@@ -87,7 +87,13 @@
     <a class="nav-link" href="usage.html">Using Lookyloo</a>
 <ul class="nav-list">
   <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
     <a class="nav-link" href="lookyloo-interface.html">Lookyloo Interface</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lookyloo-interface-preview.html">Capture interface preview</a>
+  </li>
+</ul>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="lookyloo-integration.html">Integration with 3rd party tools</a>
@@ -202,7 +208,7 @@
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>This guide follows the capture form and tree in <a href="https://github.com/Lookyloo/lookyloo/releases/tag/v1.43.2">Lookyloo v1.43.2</a>. Your instance may show additional options depending on its configuration and whether you are signed in.</p>
+<p>This guide follows the capture form and tree in <a href="https://github.com/Lookyloo/lookyloo/releases/tag/v1.43.2">Lookyloo v1.43.2</a>. Your instance may show additional options depending on its configuration and whether you are signed in. If selecting a hostname opens a tab beside the tree, follow <a href="lookyloo-interface-preview.html#node-details" class="xref page">Inspect a node</a> for the redesigned view.</p>
 </div>
 </div>
 </div>
@@ -217,6 +223,9 @@
 <div class="sect1">
 <h2 id="_start_a_new_capture"><a class="anchor" href="#_start_a_new_capture"></a>Start a New Capture</h2>
 <div class="sectionbody">
+<div class="paragraph">
+<p>On the home page, paste a URL, choose a device and visibility, and select <strong>Capture</strong>. For multiple URLs, documents, or advanced settings, use the full form.</p>
+</div>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
@@ -354,7 +363,7 @@
 <p>For a Lookyloo ZIP, upload the file from <strong>Download</strong> &gt; <strong>Full capture (zip)</strong> under <strong>Import full capture</strong>.</p>
 </li>
 <li>
-<p>For a capture on another instance, fill in <strong>Domain</strong> and <strong>Capture UUID</strong> under <strong>Pull Capture</strong>. The destination instance must be able to reach the source and retrieve the capture.</p>
+<p>For a capture on another instance, fill in <strong>Domain</strong> and <strong>Capture UUID</strong> under <strong>Pull Capture</strong>. The destination instance must be able to reach the source and retrieve the capture. It can restrict which source hosts are allowed.</p>
 </li>
 <li>
 <p>For a HAR from a browser or another tool, use <strong>HTTP Archive (HAR) file</strong>. This import is experimental. You can also supply the final <strong>Landing page</strong> URL, a <strong>Screenshot file</strong>, and a <strong>Rendered HTML file</strong>.</p>
@@ -409,7 +418,7 @@
 <h2 id="_find_related_captures"><a class="anchor" href="#_find_related_captures"></a>Find Related Captures</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Open <strong>Search</strong> in the site header and fill in one field. <strong>URL part</strong> accepts a full URL, hostname, domain, public suffix, or top-level domain. You can also search by IP address, cookie name, resource SHA-512 hash, or favicon SHA-512 hash. If you have the favicon file, upload it in the <strong>Favicon</strong> field and Lookyloo computes the hash. Select <strong>Search</strong> to see where the value was observed in indexed captures.</p>
+<p>Open <strong>Search</strong> in the site header and fill in one field. The other fields become available again when you clear it. <strong>URL part</strong> accepts a full URL, hostname, domain, public suffix, or top-level domain. You can also search by IP address, cookie name, resource SHA-512 hash, or favicon SHA-512 hash. If you have the favicon file, upload it in the <strong>Favicon</strong> field and Lookyloo computes the hash. Select <strong>Search</strong> to see where the value was observed in indexed captures.</p>
 </div>
 <div class="paragraph">
 <p>From a capture tree, open <strong>Analysis</strong> &gt; <strong>Favicons</strong>, <strong>(Fuzzy) hashes types</strong>, or <strong>Other identifiers</strong> and select a value to find other indexed captures where it appeared.</p>
