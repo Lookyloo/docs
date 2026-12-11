@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Capture Interface Preview :: Lookyloo</title>
+    <link rel="canonical" href="https://www.lookyloo.eu/docs/main/lookyloo-interface-preview.html">
+    <meta name="generator" content="Antora 3.1.14">
+    <link rel="stylesheet" href="../../_/css/site.css">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.lookyloo.eu">Lookyloo</a>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="docs" data-version="main">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="index.html">Lookyloo</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="lookyloo-explained.html">What is Lookyloo?</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="use-cases.html">Use Cases</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="phishing-use-case.html">Phishing Use Case</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="concepts.html">Concepts</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="implementation-details.html">Implementation Details</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="glossary.html">Glossary</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="other-tools.html">Other Tools</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="installation.html">Installing Lookyloo</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="prerequisites-for-windows.html">Prerequisites for windows</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="install-lookyloo.html">Install Lookyloo</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="install-lookyloo-production.html">Installing Lookyloo for Production</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="lookyloo-configuration.html">Main configuration options</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="update-lookyloo.html">Update Lookyloo</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="usage.html">Using Lookyloo</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="lookyloo-interface.html">Lookyloo Interface</a>
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="lookyloo-interface-preview.html">Capture interface preview</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="lookyloo-integration.html">Integration with 3rd party tools</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="lookyloo-auth.html">Authentication</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="capture-cookies.html">Capture with Pre-defined Cookies</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="lookyloo-tutorial.html">Lookyloo Tutorial</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="lookyloo-web-ext.html">Lookyloo Web Extension</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="lookyloo-headed.html">Headed Browser Mode</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="lookyloo-api.html">API</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="lookyloo-pylookyloo.html">PyLookyloo</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="lookyloo-rest.html">REST Interface</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="dev-corner.html">Dev corner</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="dev-release.html">Release procedure</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="dev-docs.html">Developers documentation</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="contributing.html">Contributing to Lookyloo</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="contributor-guide.html">Contributor Guide</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="contributor-git.html">Using Git</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="contributor-guide-docs.html"> Contributing to Docs</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="contributor-style-guide.html">Style Guide</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="code-conduct.html">Code of Conduct</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Lookyloo</span>
+    <span class="version">main</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <span class="title">Lookyloo</span>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="index.html">main</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="index.html">Lookyloo</a></li>
+    <li><a href="usage.html">Using Lookyloo</a></li>
+    <li><a href="lookyloo-interface.html">Lookyloo Interface</a></li>
+    <li><a href="lookyloo-interface-preview.html">Capture interface preview</a></li>
+  </ul>
+</nav>
+  <div class="edit-this-page"><a href="https://github.com/Lookyloo/docs/edit/main/modules/ROOT/pages/lookyloo-interface-preview.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<article class="doc">
+<h1 class="page">Capture Interface Preview</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>This guide covers the capture interface on <a href="https://github.com/Lookyloo/lookyloo/tree/cf793c9bff8b3997334897fa15504b877487281">Lookyloo <code>develop</code> at <code>cf793c9b</code></a>. The screenshots use a sample capture with a redirect, a stylesheet, a script, an image, and a cookie. For the released interface, see <a href="lookyloo-interface.html" class="xref page">Lookyloo Interface</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="capture-tree"><a class="anchor" href="#capture-tree"></a>Navigate the Capture Tree</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The capture tree is a graph of the hostnames contacted by the browser. The first hostname is on the left. Follow its branches to the final page and the hosts that supplied its resources. Each card shows a hostname, the number of URLs grouped in that node, and icons for the kinds of traffic it contains. The same hostname can appear in more than one node.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image" href="_images/lookyloo-capture-tree.png"><img src="_images/lookyloo-capture-tree.png" alt="The capture toolbar above a branching hostname tree with zoom controls and the Legend and filter panel"></a>
+</div>
+<div class="title">Figure 1. The capture tree with a redirect, the final page, and resource hosts</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Drag the tree to pan. Use the zoom controls or <strong>Ctrl</strong> plus the mouse wheel to zoom. Select the percentage to reset to 100%.</p>
+</li>
+<li>
+<p>Use <strong>Center</strong> to bring the final-page node into view. If it is unavailable or folded away, <strong>Center</strong> goes to the first node.</p>
+</li>
+<li>
+<p>Open <strong>Background</strong> to switch between columns, dots, and a plain background. Select a node&#8217;s minus or plus button to fold or expand its branch.</p>
+</li>
+<li>
+<p>Open <strong>Legend &amp; filter</strong> and select <strong>JavaScript</strong>, <strong>Image</strong>, or another entry to highlight the nodes with the matching icon. Multiple selections highlight nodes that match any selected entry. Select <strong>Clear the filter</strong> to clear the highlights.</p>
+</li>
+<li>
+<p>Select the screenshot thumbnail in the capture bar or in the final-page node to open <strong>Page screenshot</strong>. Use the blur slider or <strong>Spotlight</strong> to reveal part of the image, and <strong>Unblur</strong> to reveal the whole image. The initial blur depends on the instance configuration.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="capture-side-panel"><a class="anchor" href="#capture-side-panel"></a>Work With the Side Panel</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Select a hostname in the tree or open an item such as <strong>Analysis</strong> &gt; <strong>Hostnames</strong>. Lookyloo opens the details in a tab beside the tree. Selecting a node also highlights its card in the tree.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Drag the left edge of the panel to resize it. You can also focus the resize handle and press the left or right arrow key.</p>
+</li>
+<li>
+<p>Select a tab to switch to it. Drag tabs to reorder them and use the tab&#8217;s × to close it. The × at the far right closes the whole panel.</p>
+</li>
+<li>
+<p>Use the panel&#8217;s back and forward arrows to revisit items opened within the current tab. The open-in-new-window icon detaches the current tab. Detached panels with a <strong>Back to the panel</strong> button can return to the capture page.</p>
+</li>
+<li>
+<p>Reloading the capture restores the open tabs and their order. A shared capture link can also restore them for a recipient who has access to the capture.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="node-details"><a class="anchor" href="#node-details"></a>Inspect a Node</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Select the hostname card you want to examine. Use <strong>Locate in tree</strong> to find that card again or <strong>View all captures</strong> to find other indexed captures of the hostname.</p>
+</li>
+<li>
+<p>In <strong>URLs</strong>, expand a row by selecting its method, status, and path. If the node contains several URLs, filter the list by path, method, status, or content type.</p>
+</li>
+<li>
+<p>Use <strong>Request</strong> for the connection details, URL, headers, and any posted data or sent cookies. Expand <strong>URL as a tree</strong> to inspect the URL components and decoded query parameters.</p>
+</li>
+<li>
+<p>Use <strong>Response</strong> for the status, headers, received cookies, and any redirect, rendered HTML, downloaded file, or response body. Select <strong>Show the body</strong> when a preview is available or <strong>Download</strong> to save the body. A <strong>WebSocket</strong> tab lists messages when they were recorded.</p>
+</li>
+</ol>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image" href="_images/lookyloo-node-details.png"><img src="_images/lookyloo-node-details.png" alt="The www.example.org node outlined in the tree beside its expanded GET request and node tabs"></a>
+</div>
+<div class="title">Figure 2. A selected hostname in the tree and its request details in the side panel</div>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image" href="_images/lookyloo-url-response.png"><img src="_images/lookyloo-url-response.png" alt="A URL card with its Response tab active and the status headers and body controls visible"></a>
+</div>
+<div class="title">Figure 3. The response for the selected URL</div>
+</div>
+<div class="paragraph">
+<p>Use <strong>Open in a page</strong> or <strong>Open in a window</strong> to view just that URL&#8217;s details. If an older capture asks you to rebuild it to show the exchange, an administrator can use <strong>Admin</strong> &gt; <strong>Rebuild capture</strong>.</p>
+</div>
+<div class="paragraph">
+<p>The other tabs appear when their data is available.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Tab</th>
+<th class="tableblock halign-left valign-top">What to inspect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Resources</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response bodies and embedded resources, including their types, sizes, and hashes. Select an image preview to reveal it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cookies</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cookies sent or received by this node. When another node appears for the same hostname, use the navigation controls in the cookie table to inspect it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Network</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A waterfall of the node&#8217;s requests and their timings.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IPs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IP addresses recorded in the capture or found in DNS answers. The instance can also offer Whois, BGP Ranking, or geolocation lookups.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DNS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The CNAME chain, DNS answers, and passive DNS history where available. Select <strong>Load more</strong> to retrieve another page of live passive DNS results when the service offers one.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Select text in a panel and right-click to use <strong>Search on Lookyloo…</strong> or decode Base64, URL encoding, or hexadecimal. Search suggests categories based on the selection. Where the source viewer offers <strong>Format</strong>, use it to inspect structured JSON, HTML, CSS, or JavaScript.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="capture-tools"><a class="anchor" href="#capture-tools"></a>Use Capture Menus</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Capture</strong> &gt; <strong>Details &amp; statistics</strong> combines the capture settings and counts for hosts, URLs, cookies, and resources. <strong>Storage state</strong> organizes saved data by origin and storage type. <strong>Console messages</strong> shows browser messages, and <strong>MISP export</strong> previews the event JSON for copying or downloading.</p>
+</li>
+<li>
+<p><strong>Analysis</strong> lists resources, IP addresses, hostnames, URLs, favicons, and other values in this capture. Use <strong>View all captures</strong> or <strong>Other captures</strong> in a row to find the same value in other indexed captures. Configured integrations supply third-party reports, MISP matches, Hashlookup hits, and historical lookups.</p>
+</li>
+<li>
+<p><strong>Actions</strong> offers recapture, subsequent captures, visibility and sharing, and configured tools such as monitoring, categories, or MISP submission. Category tags in the capture bar link to other captures with that tag. Signed-in users can see capture visibility in the capture list.</p>
+</li>
+<li>
+<p><strong>Report suspicious capture</strong> appears in the capture bar if the administrator enabled email reporting. The form can require a reply address.</p>
+</li>
+<li>
+<p><strong>Download</strong> &gt; <strong>Forensic acquisition</strong> lists timestamped artifacts and other exports. For Markdown, use <strong>Other exports</strong> &gt; <strong>Rendered page, as Markdown</strong>. See <a href="lookyloo-interface.html#capture-exports" class="xref page">Export capture artifacts</a> for the available files and timestamp verification inputs.</p>
+</li>
+<li>
+<p><strong>Admin</strong> includes capture rebuilds, transfers to another instance, removal, and the Ollama report. The availability of reports and other integrations depends on the instance configuration.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>For instance-wide activity, signed-in users can open their account menu and choose <strong>Monitoring (ongoing captures)</strong> to see the capture queue and service status.</p>
+</div>
+<div class="paragraph">
+<p>The <strong>Tutorial</strong> button in the main navigation includes a tour of the capture page. Open it and choose <strong>Start the tour of this page</strong> for a walkthrough of the tree and the final-page node.</p>
+</div>
+</div>
+</div>
+</article>
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+  </div>
+</main>
+</div>
+<script src="../../_/js/site.js"></script>
+<script async src="../../_/js/vendor/highlight.js"></script>
+  </body>
+</html>

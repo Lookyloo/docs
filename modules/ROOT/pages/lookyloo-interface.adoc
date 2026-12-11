@@ -1,20 +1,35 @@
 = Lookyloo Interface
 
+This guide covers the released interface in link:https://github.com/Lookyloo/lookyloo/releases/tag/v1.43.2[Lookyloo v1.43.2]. For the latest changes on `develop`, see xref:lookyloo-interface-preview.adoc[Capture interface preview].
+
+[#main-navigation]
+== Main Navigation
+
+Select the Lookyloo logo to return home. The home page has a quick capture form with device and visibility choices. Use *New capture* or *All capture options* for the full form. The arrow beside *New capture* opens a menu with *Capture a URL or a document* and *Submit an existing capture*.
+
+.The home page with the New capture menu open
+image::lookyloo-navigation.png[Lookyloo header with Recent captures Search Categories and Help and the New capture menu above the quick capture form,link=self]
+
+* *Recent captures* opens the full list. Select a row to open its capture tree.
+* *Search* finds indexed captures by a value such as a URL, IP address, or resource hash. *Categories* groups captures by tag.
+* *Help* links to the user documentation, API documentation, changelog, and project page.
+* The graduation-cap *Tutorial* button opens the tour of the current page or the full site tour. The theme button offers *Light*, *Dark*, and *Auto*.
+
 == Capture Visualization
 
-The capture page in link:https://github.com/Lookyloo/lookyloo/releases/tag/v1.43.2[Lookyloo v1.43.2] has a capture bar across the top and a hostname tree below it. The bar shows the page title, submitted URL, capture time, redirect count, and visibility. Select the thumbnail to open the page screenshot. Use the fold button to leave more room for the tree.
+The capture page keeps the main navigation above a capture bar and a hostname tree. The capture bar shows the page title, submitted URL, capture time, redirect count, and visibility. Select the thumbnail to open the page screenshot, or use the fold button to leave more space for the tree.
 
 .The redesigned capture page with the capture bar, hostname tree, and zoom controls
 image::capture-tree-v1432.png[Lookyloo capture tree with Capture Analysis Actions and Download menus across the top]
 
 == Tree of Domains
 
-A node groups URLs by hostname. Follow the branches to see which hosts the browser reached and which supplied resources such as stylesheets or images. Click a hostname to open its request details. The panel lists the URLs and HTTP status codes and lets you inspect individual requests and their resources.
+A node groups URLs by hostname. Start with the first hostname on the left and follow the branches to see which hosts the browser reached and which supplied resources such as stylesheets or images. The final-page node has an outline and a screenshot thumbnail. Select a hostname to inspect its requests and responses, or use the fold control on a node to hide or expand its branch.
 
 * Drag the tree to move around it.
 * Use *−* and *+* or *Ctrl* plus the mouse wheel to zoom from 25% to 200%. Click the displayed percentage to reset to 100%.
 * Use *Center* to return to the node for the rendered page. If that node is unavailable, Lookyloo centers the first node.
-* Use *Background* to switch between columns, dots, and a plain background.
+* Use *Background* to switch between columns, dots, and a plain background. Each column represents one level of the tree.
 
 == Lookyloo Menu
 
@@ -23,7 +38,7 @@ A node groups URLs by hostname. Follow the branches to see which hosts the brows
 |Menu |Use it to
 
 |Capture
-|Review capture settings, statistics, the page screenshot, and available browser artifacts such as console messages.
+|Review capture settings, statistics, the page screenshot, and xref:lookyloo-interface.adoc#browser-artifacts[browser artifacts] such as console messages and storage state.
 
 |Analysis
 |Browse resources, IP addresses, hostnames, and URLs in the capture. Configured integrations can also provide reports and historical lookups.
@@ -32,11 +47,39 @@ A node groups URLs by hostname. Follow the branches to see which hosts the brows
 |Reopen the capture form with the previous settings using *Re-capture*, start from a link on the rendered page with *Subsequent captures*, or open *Visibility and sharing* when available.
 
 |Download
-|Save the screenshot, HTTP archive (HAR), or full capture ZIP.
+|Save the screenshot, HTTP archive (HAR), or full capture ZIP. Open *Forensic acquisition* for xref:lookyloo-interface.adoc#capture-exports[Markdown and other exports].
 
 |Admin
-|Manage the capture, for example by rebuilding its tree or removing the capture. This menu appears when signed in.
+|Rebuild the capture tree, push the capture to another Lookyloo instance, or remove it. This menu appears when signed in. If the instance has an Ollama server and model configured, *Ollama report* sends the redirect chain and available page Markdown and screenshot to that server for an automated report.
 |===
+
+[#capture-exports]
+== Export Capture Artifacts
+
+To save the rendered page as Markdown, open *Download* > *Forensic acquisition*. Select the download icon beside *Rendered HTML page, as Markdown*. If the dialog has an *Other exports* section, look there for *Rendered page, as Markdown*. Lookyloo converts the saved rendered HTML to `<capture-uuid>_page.md`. The conversion requires saved HTML and a non-empty result. For the original saved HTML, use *Rendered HTML page*.
+
+The same dialog offers the cookie jar, resource hashes, redirects, frame contents when available, and a MISP event in JSON. *Tree as PNG file* is the export option for a picture of the hostname tree. The *Screenshot* row contains the image of the rendered page. To move the capture to another instance, use *Download* > *Full capture (zip)* and follow xref:usage.adoc#import-capture[Import an Existing Capture].
+
+=== Trusted Timestamps
+
+When your capture engine supports RFC 3161 trusted timestamps, enable *Request trusted timestamps* under *Advanced settings* > *Behaviour* before you submit the capture. An instance that always requests timestamps hides this switch.
+
+In *Download* > *Forensic acquisition*, look for the timestamp and validation status next to each artifact. Use the download control for the timestamp to save the `.tsr` response. When Lookyloo offers a bundle, it contains the timestamped artifacts, their responses, and the certificates used for validation. The Markdown conversion is a derived export and has no timestamp entry.
+
+[#browser-artifacts]
+== Inspect Browser Artifacts
+
+* *Capture* > *Storage state* shows the cookies and any per-origin storage or WebAuthn credentials saved at the end of the capture. Select the download icon to save the full storage state as JSON. You can xref:usage.adoc#reuse-storage-state[load it into a new capture].
+* *Capture* > *Console messages* shows browser console output recorded during the capture.
+* *Capture* > *Downloads* lists files the browser downloaded. *Capture* > *Video* lets you play or save a recording. These options appear when the capture contains the corresponding artifacts. Signed-in users can request a recording under *Advanced settings* > *Behaviour* > *Record a video of the capture* when submitting a new capture.
+
+== Share a Private Capture Link
+
+Select the visibility badge in the capture bar or open *Actions* > *Visibility and sharing*. To issue a new link for a private capture, keep the private option selected, set the seed expiration, and select *Change*. Share the resulting capture URL, including its seed. Earlier links can still work until their own seeds expire. Only administrators can change a capture to a less restrictive visibility level.
+
+== Monitor Changes to a Page
+
+If the instance is connected to Lookyloo Monitoring, open *Actions* > *Monitor capture* on an existing public or unlisted capture. Choose an hourly or daily frequency, confirm the request, and select *Send to monitoring*. Lookyloo needs the original capture settings to repeat the capture. After you submit it, use *Actions* > *Show monitoring* to open the monitoring page and view changes once another capture has run.
 
 == Legend
 
