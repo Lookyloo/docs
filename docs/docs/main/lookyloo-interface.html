@@ -87,7 +87,13 @@
     <a class="nav-link" href="usage.html">Using Lookyloo</a>
 <ul class="nav-list">
   <li class="nav-item is-current-page" data-depth="2">
+    <button class="nav-item-toggle"></button>
     <a class="nav-link" href="lookyloo-interface.html">Lookyloo Interface</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lookyloo-interface-preview.html">Capture interface preview</a>
+  </li>
+</ul>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="lookyloo-integration.html">Integration with 3rd party tools</a>
@@ -200,17 +206,54 @@
   <div class="content">
 <article class="doc">
 <h1 class="page">Lookyloo Interface</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>This guide covers the released interface in <a href="https://github.com/Lookyloo/lookyloo/releases/tag/v1.43.2">Lookyloo v1.43.2</a>. For the latest changes on <code>develop</code>, see <a href="lookyloo-interface-preview.html" class="xref page">Capture interface preview</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="main-navigation"><a class="anchor" href="#main-navigation"></a>Main Navigation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Select the Lookyloo logo to return home. The home page has a quick capture form with device and visibility choices. Use <strong>New capture</strong> or <strong>All capture options</strong> for the full form. The arrow beside <strong>New capture</strong> opens a menu with <strong>Capture a URL or a document</strong> and <strong>Submit an existing capture</strong>.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image" href="_images/lookyloo-navigation.png"><img src="_images/lookyloo-navigation.png" alt="Lookyloo header with Recent captures Search Categories and Help and the New capture menu above the quick capture form"></a>
+</div>
+<div class="title">Figure 1. The home page with the New capture menu open</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Recent captures</strong> opens the full list. Select a row to open its capture tree.</p>
+</li>
+<li>
+<p><strong>Search</strong> finds indexed captures by a value such as a URL, IP address, or resource hash. <strong>Categories</strong> groups captures by tag.</p>
+</li>
+<li>
+<p><strong>Help</strong> links to the user documentation, API documentation, changelog, and project page.</p>
+</li>
+<li>
+<p>The graduation-cap <strong>Tutorial</strong> button opens the tour of the current page or the full site tour. The theme button offers <strong>Light</strong>, <strong>Dark</strong>, and <strong>Auto</strong>.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
 <div class="sect1">
 <h2 id="_capture_visualization"><a class="anchor" href="#_capture_visualization"></a>Capture Visualization</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The capture page in <a href="https://github.com/Lookyloo/lookyloo/releases/tag/v1.43.2">Lookyloo v1.43.2</a> has a capture bar across the top and a hostname tree below it. The bar shows the page title, submitted URL, capture time, redirect count, and visibility. Select the thumbnail to open the page screenshot. Use the fold button to leave more room for the tree.</p>
+<p>The capture page keeps the main navigation above a capture bar and a hostname tree. The capture bar shows the page title, submitted URL, capture time, redirect count, and visibility. Select the thumbnail to open the page screenshot, or use the fold button to leave more space for the tree.</p>
 </div>
 <div class="imageblock">
 <div class="content">
 <img src="_images/capture-tree-v1432.png" alt="Lookyloo capture tree with Capture Analysis Actions and Download menus across the top">
 </div>
-<div class="title">Figure 1. The redesigned capture page with the capture bar, hostname tree, and zoom controls</div>
+<div class="title">Figure 2. The redesigned capture page with the capture bar, hostname tree, and zoom controls</div>
 </div>
 </div>
 </div>
@@ -218,7 +261,7 @@
 <h2 id="_tree_of_domains"><a class="anchor" href="#_tree_of_domains"></a>Tree of Domains</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>A node groups URLs by hostname. Follow the branches to see which hosts the browser reached and which supplied resources such as stylesheets or images. Click a hostname to open its request details. The panel lists the URLs and HTTP status codes and lets you inspect individual requests and their resources.</p>
+<p>A node groups URLs by hostname. Start with the first hostname on the left and follow the branches to see which hosts the browser reached and which supplied resources such as stylesheets or images. The final-page node has an outline and a screenshot thumbnail. Select a hostname to inspect its requests and responses, or use the fold control on a node to hide or expand its branch.</p>
 </div>
 <div class="ulist">
 <ul>
@@ -232,7 +275,7 @@
 <p>Use <strong>Center</strong> to return to the node for the rendered page. If that node is unavailable, Lookyloo centers the first node.</p>
 </li>
 <li>
-<p>Use <strong>Background</strong> to switch between columns, dots, and a plain background.</p>
+<p>Use <strong>Background</strong> to switch between columns, dots, and a plain background. Each column represents one level of the tree.</p>
 </li>
 </ul>
 </div>
@@ -255,7 +298,7 @@
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Capture</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Review capture settings, statistics, the page screenshot, and available browser artifacts such as console messages.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Review capture settings, statistics, the page screenshot, and <a href="#browser-artifacts">browser artifacts</a> such as console messages and storage state.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Analysis</p></td>
@@ -267,14 +310,68 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Download</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Save the screenshot, HTTP archive (HAR), or full capture ZIP.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Save the screenshot, HTTP archive (HAR), or full capture ZIP. Open <strong>Forensic acquisition</strong> for <a href="#capture-exports">Markdown and other exports</a>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Admin</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Manage the capture, for example by rebuilding its tree or removing the capture. This menu appears when signed in.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rebuild the capture tree, push the capture to another Lookyloo instance, or remove it. This menu appears when signed in. If the instance has an Ollama server and model configured, <strong>Ollama report</strong> sends the redirect chain and available page Markdown and screenshot to that server for an automated report.</p></td>
 </tr>
 </tbody>
 </table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="capture-exports"><a class="anchor" href="#capture-exports"></a>Export Capture Artifacts</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To save the rendered page as Markdown, open <strong>Download</strong> &gt; <strong>Forensic acquisition</strong>. Select the download icon beside <strong>Rendered HTML page, as Markdown</strong>. If the dialog has an <strong>Other exports</strong> section, look there for <strong>Rendered page, as Markdown</strong>. Lookyloo converts the saved rendered HTML to <code>&lt;capture-uuid&gt;_page.md</code>. The conversion requires saved HTML and a non-empty result. For the original saved HTML, use <strong>Rendered HTML page</strong>.</p>
+</div>
+<div class="paragraph">
+<p>The same dialog offers the cookie jar, resource hashes, redirects, frame contents when available, and a MISP event in JSON. <strong>Tree as PNG file</strong> is the export option for a picture of the hostname tree. The <strong>Screenshot</strong> row contains the image of the rendered page. To move the capture to another instance, use <strong>Download</strong> &gt; <strong>Full capture (zip)</strong> and follow <a href="usage.html#import-capture" class="xref page">Import an Existing Capture</a>.</p>
+</div>
+<div class="sect2">
+<h3 id="_trusted_timestamps"><a class="anchor" href="#_trusted_timestamps"></a>Trusted Timestamps</h3>
+<div class="paragraph">
+<p>When your capture engine supports RFC 3161 trusted timestamps, enable <strong>Request trusted timestamps</strong> under <strong>Advanced settings</strong> &gt; <strong>Behaviour</strong> before you submit the capture. An instance that always requests timestamps hides this switch.</p>
+</div>
+<div class="paragraph">
+<p>In <strong>Download</strong> &gt; <strong>Forensic acquisition</strong>, look for the timestamp and validation status next to each artifact. Use the download control for the timestamp to save the <code>.tsr</code> response. When Lookyloo offers a bundle, it contains the timestamped artifacts, their responses, and the certificates used for validation. The Markdown conversion is a derived export and has no timestamp entry.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="browser-artifacts"><a class="anchor" href="#browser-artifacts"></a>Inspect Browser Artifacts</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Capture</strong> &gt; <strong>Storage state</strong> shows the cookies and any per-origin storage or WebAuthn credentials saved at the end of the capture. Select the download icon to save the full storage state as JSON. You can <a href="usage.html#reuse-storage-state" class="xref page">load it into a new capture</a>.</p>
+</li>
+<li>
+<p><strong>Capture</strong> &gt; <strong>Console messages</strong> shows browser console output recorded during the capture.</p>
+</li>
+<li>
+<p><strong>Capture</strong> &gt; <strong>Downloads</strong> lists files the browser downloaded. <strong>Capture</strong> &gt; <strong>Video</strong> lets you play or save a recording. These options appear when the capture contains the corresponding artifacts. Signed-in users can request a recording under <strong>Advanced settings</strong> &gt; <strong>Behaviour</strong> &gt; <strong>Record a video of the capture</strong> when submitting a new capture.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_share_a_private_capture_link"><a class="anchor" href="#_share_a_private_capture_link"></a>Share a Private Capture Link</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Select the visibility badge in the capture bar or open <strong>Actions</strong> &gt; <strong>Visibility and sharing</strong>. To issue a new link for a private capture, keep the private option selected, set the seed expiration, and select <strong>Change</strong>. Share the resulting capture URL, including its seed. Earlier links can still work until their own seeds expire. Only administrators can change a capture to a less restrictive visibility level.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_monitor_changes_to_a_page"><a class="anchor" href="#_monitor_changes_to_a_page"></a>Monitor Changes to a Page</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>If the instance is connected to Lookyloo Monitoring, open <strong>Actions</strong> &gt; <strong>Monitor capture</strong> on an existing public or unlisted capture. Choose an hourly or daily frequency, confirm the request, and select <strong>Send to monitoring</strong>. Lookyloo needs the original capture settings to repeat the capture. After you submit it, use <strong>Actions</strong> &gt; <strong>Show monitoring</strong> to open the monitoring page and view changes once another capture has run.</p>
+</div>
 </div>
 </div>
 <div class="sect1">
@@ -287,7 +384,7 @@
 <div class="content">
 <img src="_images/capture-legend-v1432.png" alt="Lookyloo legend with a resource filter selected and a count of matching nodes">
 </div>
-<div class="title">Figure 2. The legend highlights nodes that match the selected resource type</div>
+<div class="title">Figure 3. The legend highlights nodes that match the selected resource type</div>
 </div>
 <div class="paragraph">
 <p>For a quick walkthrough from URL submission to inspecting the result, see <a href="usage.html" class="xref page">Usage</a>.</p>

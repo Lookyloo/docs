@@ -1,0 +1,81 @@
+= Capture Interface Preview
+
+This guide covers the capture interface on link:https://github.com/Lookyloo/lookyloo/tree/cf793c9bff8b3997334897fa15504b877487281[Lookyloo `develop` at `cf793c9b`]. The screenshots use a sample capture with a redirect, a stylesheet, a script, an image, and a cookie. For the released interface, see xref:lookyloo-interface.adoc[].
+
+[#capture-tree]
+== Navigate the Capture Tree
+
+The capture tree is a graph of the hostnames contacted by the browser. The first hostname is on the left. Follow its branches to the final page and the hosts that supplied its resources. Each card shows a hostname, the number of URLs grouped in that node, and icons for the kinds of traffic it contains. The same hostname can appear in more than one node.
+
+.The capture tree with a redirect, the final page, and resource hosts
+image::lookyloo-capture-tree.png[The capture toolbar above a branching hostname tree with zoom controls and the Legend and filter panel,link=self]
+
+* Drag the tree to pan. Use the zoom controls or *Ctrl* plus the mouse wheel to zoom. Select the percentage to reset to 100%.
+* Use *Center* to bring the final-page node into view. If it is unavailable or folded away, *Center* goes to the first node.
+* Open *Background* to switch between columns, dots, and a plain background. Select a node's minus or plus button to fold or expand its branch.
+* Open *Legend & filter* and select *JavaScript*, *Image*, or another entry to highlight the nodes with the matching icon. Multiple selections highlight nodes that match any selected entry. Select *Clear the filter* to clear the highlights.
+* Select the screenshot thumbnail in the capture bar or in the final-page node to open *Page screenshot*. Use the blur slider or *Spotlight* to reveal part of the image, and *Unblur* to reveal the whole image. The initial blur depends on the instance configuration.
+
+[#capture-side-panel]
+== Work With the Side Panel
+
+Select a hostname in the tree or open an item such as *Analysis* > *Hostnames*. Lookyloo opens the details in a tab beside the tree. Selecting a node also highlights its card in the tree.
+
+* Drag the left edge of the panel to resize it. You can also focus the resize handle and press the left or right arrow key.
+* Select a tab to switch to it. Drag tabs to reorder them and use the tab's × to close it. The × at the far right closes the whole panel.
+* Use the panel's back and forward arrows to revisit items opened within the current tab. The open-in-new-window icon detaches the current tab. Detached panels with a *Back to the panel* button can return to the capture page.
+* Reloading the capture restores the open tabs and their order. A shared capture link can also restore them for a recipient who has access to the capture.
+
+[#node-details]
+== Inspect a Node
+
+. Select the hostname card you want to examine. Use *Locate in tree* to find that card again or *View all captures* to find other indexed captures of the hostname.
+. In *URLs*, expand a row by selecting its method, status, and path. If the node contains several URLs, filter the list by path, method, status, or content type.
+. Use *Request* for the connection details, URL, headers, and any posted data or sent cookies. Expand *URL as a tree* to inspect the URL components and decoded query parameters.
+. Use *Response* for the status, headers, received cookies, and any redirect, rendered HTML, downloaded file, or response body. Select *Show the body* when a preview is available or *Download* to save the body. A *WebSocket* tab lists messages when they were recorded.
+
+.A selected hostname in the tree and its request details in the side panel
+image::lookyloo-node-details.png[The www.example.org node outlined in the tree beside its expanded GET request and node tabs,link=self]
+
+.The response for the selected URL
+image::lookyloo-url-response.png[A URL card with its Response tab active and the status headers and body controls visible,link=self]
+
+Use *Open in a page* or *Open in a window* to view just that URL's details. If an older capture asks you to rebuild it to show the exchange, an administrator can use *Admin* > *Rebuild capture*.
+
+The other tabs appear when their data is available.
+
+[cols="1,3",options="header"]
+|===
+|Tab |What to inspect
+
+|Resources
+|Response bodies and embedded resources, including their types, sizes, and hashes. Select an image preview to reveal it.
+
+|Cookies
+|Cookies sent or received by this node. When another node appears for the same hostname, use the navigation controls in the cookie table to inspect it.
+
+|Network
+|A waterfall of the node's requests and their timings.
+
+|IPs
+|IP addresses recorded in the capture or found in DNS answers. The instance can also offer Whois, BGP Ranking, or geolocation lookups.
+
+|DNS
+|The CNAME chain, DNS answers, and passive DNS history where available. Select *Load more* to retrieve another page of live passive DNS results when the service offers one.
+|===
+
+Select text in a panel and right-click to use *Search on Lookyloo…* or decode Base64, URL encoding, or hexadecimal. Search suggests categories based on the selection. Where the source viewer offers *Format*, use it to inspect structured JSON, HTML, CSS, or JavaScript.
+
+[#capture-tools]
+== Use Capture Menus
+
+* *Capture* > *Details & statistics* combines the capture settings and counts for hosts, URLs, cookies, and resources. *Storage state* organizes saved data by origin and storage type. *Console messages* shows browser messages, and *MISP export* previews the event JSON for copying or downloading.
+* *Analysis* lists resources, IP addresses, hostnames, URLs, favicons, and other values in this capture. Use *View all captures* or *Other captures* in a row to find the same value in other indexed captures. Configured integrations supply third-party reports, MISP matches, Hashlookup hits, and historical lookups.
+* *Actions* offers recapture, subsequent captures, visibility and sharing, and configured tools such as monitoring, categories, or MISP submission. Category tags in the capture bar link to other captures with that tag. Signed-in users can see capture visibility in the capture list.
+* *Report suspicious capture* appears in the capture bar if the administrator enabled email reporting. The form can require a reply address.
+* *Download* > *Forensic acquisition* lists timestamped artifacts and other exports. For Markdown, use *Other exports* > *Rendered page, as Markdown*. See xref:lookyloo-interface.adoc#capture-exports[Export capture artifacts] for the available files and timestamp verification inputs.
+* *Admin* includes capture rebuilds, transfers to another instance, removal, and the Ollama report. The availability of reports and other integrations depends on the instance configuration.
+
+For instance-wide activity, signed-in users can open their account menu and choose *Monitoring (ongoing captures)* to see the capture queue and service status.
+
+The *Tutorial* button in the main navigation includes a tour of the capture page. Open it and choose *Start the tour of this page* for a walkthrough of the tree and the final-page node.
