@@ -1,41 +1,72 @@
 = Phishing Use Case
 
-You can use Lookyloo to identify phishing attacks.
+Phishing pages imitate trusted services to trick visitors into sharing sensitive information.
+A fake payment form can even load a logo directly from the real payment provider.
+Use Lookyloo to compare what the visitor saw with the hostnames that supplied the page and its images.
 
-Phishing describes the attempt to obtain sensitive information often for malicious reasons,
-by masquerading as a trustworthy entity. A phishing website requests that users divulge sensitive information.
-Such attacks can incur substantial financial losses, in addition to inconveniencing and exposing users.
+These two captures date from 2 November 2020. The screenshots show them in link:https://github.com/Lookyloo/lookyloo/releases/tag/v1.43.2[Lookyloo v1.43.2].
+Select any screenshot to view it at full size.
 
-Phishing attacks are more common than one might think and are of critical concern to users,
-particularly in online businesses, and financial institutions.
+WARNING: Use the saved Lookyloo captures below. Do not visit the original sites or enter payment details.
+If you investigate a link containing personal information or access tokens, use your own instance and review the xref:usage.adoc#_start_a_new_capture[capture privacy settings].
 
+[#_capture_phishing]
+== Investigate a suspected phishing page
 
-== Capture Phishing
+[#_example_1]
+=== Which host served the eCard payment form?
 
-=== Example 1
+Open the link:https://lookyloo.circl.lu/tree/7835845f-69ed-49d3-bfde-e97402e02275[eCard capture].
+The capture bar shows the title *eCard* and two redirects.
+Follow the tree from the left to the node with the page thumbnail. All three nodes on that path show `getidsenvoieidss.com`.
 
-The following is an example of the capture that is displayed when a user visits the site `getidsenvoieidss.com`.
-You can access the capture at this link:https://lookyloo.circl.lu/tree/7835845f-69ed-49d3-bfde-e97402e02275[link].
+.The rendered page and the separate branch for pay.ecard.pl
+image::phishing-ecard-tree-v1432.png["Two redirects on getidsenvoieidss.com lead to the page that requests three images from pay.ecard.pl",link=self]
 
-image::polish_site_screenshot_phishing.png[]
+Select the thumbnail in the capture bar or choose *Capture* > *Page screenshot*.
+If the image is blurred, select *Unblur* to inspect it.
+The page displays the eCard logo and asks for a card number, expiry date and verification code.
 
-As represented by the lock icon, the site contains insecure requests (HTTP).
+.The Polish payment form asks for 15.84 PLN
+image::phishing-ecard-form-v1432.png["Lookyloo Page screenshot panel showing the eCard logo above an empty card payment form",link=self]
 
-image::polish_site_screenshot_phishing_select.png[]
+Close the panel and select `pay.ecard.pl` in the tree. On the *URLs* tab, check the method and response type for each request.
+All three are `GET` requests for images. The browser fetched a background, a footer and a logo from this host.
+The payment form itself appeared on `getidsenvoieidss.com`.
 
-As indicated in the tree of domains, a user is redirected to a series of insecure sites, before a request is sent to `pay.ecard.pl`.
+.The three image requests explain why the payment provider appears in the tree
+image::phishing-ecard-requests-v1432.png["URLs tab for pay.ecard.pl listing bgd.jpg, footer_security.png and logo.png as images",link=self]
 
-image::polish_site_virus_total.png[]
+The open padlock marks a node with at least one unencrypted HTTP request.
+Select *Unencrypted requests* in *Legend & filter* to highlight those nodes.
+Encryption alone cannot tell you whether a page is genuine.
 
-The capture can display any malicious activity as dectued from the vendor. When a user clicks *Show third party reports*
-in the menu, a *Virus Totals* report is rendered and available, which highlights that *Sophos* knows that this URL is malicious.
+[#_example_2]
+=== Which domain displayed the POST Luxembourg form?
 
+Open the link:https://lookyloo.circl.lu/tree/ba2f5a6b-0075-46c8-b520-60d93494623f[POST Luxembourg capture].
+The submitted URL starts with HTTPS and uses the same hostname as the first example, but the capture bar shows three redirects.
 
-=== Example 2
+. Open *Legend & filter* and select *Redirect*. Lookyloo highlights the three nodes that issued redirects.
+. Follow the path from `getidsenvoieidss.com` to `po-st-lu.com`.
+. Select *Clear the filter*. Look for the thumbnail beneath the next `po-st-lu.com` node. It marks the rendered page.
 
-On this site the user is redirected to an other phishing page. To access the redirect please see the following
-link:https://lookyloo.circl.lu/tree/ba2f5a6b-0075-46c8-b520-60d93494623f[page].
+.The redirect filter highlights the change of hostname
+image::phishing-post-redirects-v1432.png["Three highlighted redirect nodes starting on getidsenvoieidss.com and continuing on po-st-lu.com",link=self]
 
-image::lux_site_capture_screenshot.png[]
+Open *Capture* > *Page screenshot* and compare the beneficiary details with the hostname in the tree.
+The form names *POST* as the beneficiary and displays `www.meng.post.lu`.
+The browser loaded the form from `po-st-lu.com`, a different domain.
 
-This one will also steal credit card information, but look like the luxemburgish post office.
+.The French-language payment form asks for EUR 8.00
+image::phishing-post-form-v1432.png["Lookyloo Page screenshot panel showing POST as the beneficiary beside fields for the card number and security code",link=self]
+
+== Record the evidence
+
+Save the capture link and time, the hostname that served the form, and the brand and amount shown in the screenshot.
+The mismatch between the branding and the hostname is a reason to investigate. Neither capture records a card submission, so the recipient of any card details remains unknown.
+
+If your instance offers *Analysis* > *Third party reports*, check which URL each service assessed and when.
+Reports from services such as VirusTotal can change over time. An empty report does not establish that a site is safe.
+
+See xref:lookyloo-interface.adoc[Lookyloo Interface] for more on the tree, filters and analysis menus.
