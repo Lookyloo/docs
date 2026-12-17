@@ -210,68 +210,125 @@
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>You can use Lookyloo to identify phishing attacks.</p>
+<p>Phishing pages imitate trusted services to trick visitors into sharing sensitive information.
+A fake payment form can even load a logo directly from the real payment provider.
+Use Lookyloo to compare what the visitor saw with the hostnames that supplied the page and its images.</p>
 </div>
 <div class="paragraph">
-<p>Phishing describes the attempt to obtain sensitive information often for malicious reasons,
-by masquerading as a trustworthy entity. A phishing website requests that users divulge sensitive information.
-Such attacks can incur substantial financial losses, in addition to inconveniencing and exposing users.</p>
+<p>These two captures date from 2 November 2020. The screenshots show them in <a href="https://github.com/Lookyloo/lookyloo/releases/tag/v1.43.2">Lookyloo v1.43.2</a>.
+Select any screenshot to view it at full size.</p>
 </div>
-<div class="paragraph">
-<p>Phishing attacks are more common than one might think and are of critical concern to users,
-particularly in online businesses, and financial institutions.</p>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+Use the saved Lookyloo captures below. Do not visit the original sites or enter payment details.
+If you investigate a link containing personal information or access tokens, use your own instance and review the <a href="usage.html#_start_a_new_capture" class="xref page">capture privacy settings</a>.
+</td>
+</tr>
+</table>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_capture_phishing"><a class="anchor" href="#_capture_phishing"></a>Capture Phishing</h2>
+<h2 id="_capture_phishing"><a class="anchor" href="#_capture_phishing"></a>Investigate a suspected phishing page</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="_example_1"><a class="anchor" href="#_example_1"></a>Example 1</h3>
+<h3 id="_example_1"><a class="anchor" href="#_example_1"></a>Which host served the eCard payment form?</h3>
 <div class="paragraph">
-<p>The following is an example of the capture that is displayed when a user visits the site <code>getidsenvoieidss.com</code>.
-You can access the capture at this <a href="https://lookyloo.circl.lu/tree/7835845f-69ed-49d3-bfde-e97402e02275">link</a>.</p>
+<p>Open the <a href="https://lookyloo.circl.lu/tree/7835845f-69ed-49d3-bfde-e97402e02275">eCard capture</a>.
+The capture bar shows the title <strong>eCard</strong> and two redirects.
+Follow the tree from the left to the node with the page thumbnail. All three nodes on that path show <code>getidsenvoieidss.com</code>.</p>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="_images/polish_site_screenshot_phishing.png" alt="polish site screenshot phishing">
+<a class="image" href="_images/phishing-ecard-tree-v1432.png"><img src="_images/phishing-ecard-tree-v1432.png" alt="Two redirects on getidsenvoieidss.com lead to the page that requests three images from pay.ecard.pl"></a>
 </div>
+<div class="title">Figure 1. The rendered page and the separate branch for pay.ecard.pl</div>
 </div>
 <div class="paragraph">
-<p>As represented by the lock icon, the site contains insecure requests (HTTP).</p>
+<p>Select the thumbnail in the capture bar or choose <strong>Capture</strong> &gt; <strong>Page screenshot</strong>.
+If the image is blurred, select <strong>Unblur</strong> to inspect it.
+The page displays the eCard logo and asks for a card number, expiry date and verification code.</p>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="_images/polish_site_screenshot_phishing_select.png" alt="polish site screenshot phishing select">
+<a class="image" href="_images/phishing-ecard-form-v1432.png"><img src="_images/phishing-ecard-form-v1432.png" alt="Lookyloo Page screenshot panel showing the eCard logo above an empty card payment form"></a>
 </div>
+<div class="title">Figure 2. The Polish payment form asks for 15.84 PLN</div>
 </div>
 <div class="paragraph">
-<p>As indicated in the tree of domains, a user is redirected to a series of insecure sites, before a request is sent to <code>pay.ecard.pl</code>.</p>
+<p>Close the panel and select <code>pay.ecard.pl</code> in the tree. On the <strong>URLs</strong> tab, check the method and response type for each request.
+All three are <code>GET</code> requests for images. The browser fetched a background, a footer and a logo from this host.
+The payment form itself appeared on <code>getidsenvoieidss.com</code>.</p>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="_images/polish_site_virus_total.png" alt="polish site virus total">
+<a class="image" href="_images/phishing-ecard-requests-v1432.png"><img src="_images/phishing-ecard-requests-v1432.png" alt="URLs tab for pay.ecard.pl listing bgd.jpg, footer_security.png and logo.png as images"></a>
 </div>
+<div class="title">Figure 3. The three image requests explain why the payment provider appears in the tree</div>
 </div>
 <div class="paragraph">
-<p>The capture can display any malicious activity as dectued from the vendor. When a user clicks <strong>Show third party reports</strong>
-in the menu, a <strong>Virus Totals</strong> report is rendered and available, which highlights that <strong>Sophos</strong> knows that this URL is malicious.</p>
+<p>The open padlock marks a node with at least one unencrypted HTTP request.
+Select <strong>Unencrypted requests</strong> in <strong>Legend &amp; filter</strong> to highlight those nodes.
+Encryption alone cannot tell you whether a page is genuine.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_example_2"><a class="anchor" href="#_example_2"></a>Example 2</h3>
+<h3 id="_example_2"><a class="anchor" href="#_example_2"></a>Which domain displayed the POST Luxembourg form?</h3>
 <div class="paragraph">
-<p>On this site the user is redirected to an other phishing page. To access the redirect please see the following
-<a href="https://lookyloo.circl.lu/tree/ba2f5a6b-0075-46c8-b520-60d93494623f">page</a>.</p>
+<p>Open the <a href="https://lookyloo.circl.lu/tree/ba2f5a6b-0075-46c8-b520-60d93494623f">POST Luxembourg capture</a>.
+The submitted URL starts with HTTPS and uses the same hostname as the first example, but the capture bar shows three redirects.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Open <strong>Legend &amp; filter</strong> and select <strong>Redirect</strong>. Lookyloo highlights the three nodes that issued redirects.</p>
+</li>
+<li>
+<p>Follow the path from <code>getidsenvoieidss.com</code> to <code>po-st-lu.com</code>.</p>
+</li>
+<li>
+<p>Select <strong>Clear the filter</strong>. Look for the thumbnail beneath the next <code>po-st-lu.com</code> node. It marks the rendered page.</p>
+</li>
+</ol>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="_images/lux_site_capture_screenshot.png" alt="lux site capture screenshot">
+<a class="image" href="_images/phishing-post-redirects-v1432.png"><img src="_images/phishing-post-redirects-v1432.png" alt="Three highlighted redirect nodes starting on getidsenvoieidss.com and continuing on po-st-lu.com"></a>
 </div>
+<div class="title">Figure 4. The redirect filter highlights the change of hostname</div>
 </div>
 <div class="paragraph">
-<p>This one will also steal credit card information, but look like the luxemburgish post office.</p>
+<p>Open <strong>Capture</strong> &gt; <strong>Page screenshot</strong> and compare the beneficiary details with the hostname in the tree.
+The form names <strong>POST</strong> as the beneficiary and displays <code>www.meng.post.lu</code>.
+The browser loaded the form from <code>po-st-lu.com</code>, a different domain.</p>
 </div>
+<div class="imageblock">
+<div class="content">
+<a class="image" href="_images/phishing-post-form-v1432.png"><img src="_images/phishing-post-form-v1432.png" alt="Lookyloo Page screenshot panel showing POST as the beneficiary beside fields for the card number and security code"></a>
+</div>
+<div class="title">Figure 5. The French-language payment form asks for EUR 8.00</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_record_the_evidence"><a class="anchor" href="#_record_the_evidence"></a>Record the evidence</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Save the capture link and time, the hostname that served the form, and the brand and amount shown in the screenshot.
+The mismatch between the branding and the hostname is a reason to investigate. Neither capture records a card submission, so the recipient of any card details remains unknown.</p>
+</div>
+<div class="paragraph">
+<p>If your instance offers <strong>Analysis</strong> &gt; <strong>Third party reports</strong>, check which URL each service assessed and when.
+Reports from services such as VirusTotal can change over time. An empty report does not establish that a site is safe.</p>
+</div>
+<div class="paragraph">
+<p>See <a href="lookyloo-interface.html" class="xref page">Lookyloo Interface</a> for more on the tree, filters and analysis menus.</p>
 </div>
 </div>
 </div>
