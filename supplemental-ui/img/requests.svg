@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="336" height="200" viewBox="0 0 336 200" fill="none">
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1.2" fill="#d2e0fa"/>
+    </pattern>
+    <radialGradient id="fade">
+      <stop offset=".6" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="field"><ellipse cx="168" cy="100" rx="200" ry="127" fill="url(#fade)"/></mask>
+  </defs>
+  <path fill="url(#dots)" mask="url(#field)" d="M0 0h336v200H0z"/>
+  <g stroke="#8eb2ff" stroke-width="2">
+    <path d="M105 100h169M132 100c54 0 20-66 83-66h8M132 100c54 0 20 66 83 66h8"/>
+    <g fill="#fff">
+      <circle cx="146" cy="100" r="5" stroke="#386af4"/>
+      <circle cx="173" cy="66" r="3.5"/><circle cx="173" cy="134" r="3.5"/>
+      <circle cx="231" cy="100" r="3.5"/>
+    </g>
+  </g>
+  <g fill="#eaf1ff">
+    <rect x="37" y="76" width="76" height="60" rx="11"/>
+    <rect x="221" y="17" width="42" height="42" rx="10"/>
+    <rect x="269" y="83" width="42" height="42" rx="10"/>
+    <rect x="221" y="149" width="42" height="42" rx="10"/>
+  </g>
+  <g fill="#fff" stroke="#8eb2ff" stroke-width="1.6">
+    <rect x="218" y="13" width="42" height="42" rx="10"/>
+    <rect x="266" y="79" width="42" height="42" rx="10"/>
+    <rect x="218" y="145" width="42" height="42" rx="10"/>
+  </g>
+  <g stroke="#386af4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+    <rect x="32" y="70" width="76" height="60" rx="10" fill="#fff"/>
+    <path d="M32 85h76"/>
+    <path d="M41 78h.1m6 0h.1m6 0h.1" stroke-width="3"/>
+    <circle cx="70" cy="107" r="14" fill="#eaf1ff"/>
+    <ellipse cx="70" cy="107" rx="6" ry="14"/><path d="M56 107h28"/>
+    <path d="M231 23h10l6 6v16h-16Zm10 0v7h6m-12 5h8m-8 5h5"/>
+    <path d="m282 94-6 6 6 6m10-12 6 6-6 6m-3-15-4 18"/>
+    <rect x="229" y="157" width="20" height="18" rx="3"/>
+    <path d="m229 171 6-6 6 6m-2-2 4-4 6 6"/>
+    <circle cx="241" cy="162" r="1"/>
+  </g>
+</svg>
