@@ -35,6 +35,6 @@
 * xref:contributing.adoc[Contributing to Lookyloo]
 ** xref:contributor-guide.adoc[Contributor Guide]
 *** xref:contributor-git.adoc[Using Git]
-** xref:contributor-guide-docs.adoc[ Contributing to Docs]
+** xref:contributor-guide-docs.adoc[Contributing to Docs]
 *** xref:contributor-style-guide.adoc[Style Guide]
 ** xref:code-conduct.adoc[Code of Conduct]
